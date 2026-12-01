@@ -1,0 +1,9 @@
+{
+  "name": "pagecraft-webpage-builder",
+  "version": "1.0.0",
+  "description": "Visual multimedia webpage builder with freeform drag/resize and right-click multimedia context editing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
