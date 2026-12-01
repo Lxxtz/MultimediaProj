@@ -55,6 +55,7 @@
     dom.btnExitPreview = document.getElementById("btn-exit-preview");
     dom.previewExitBar = document.getElementById("preview-exit-bar");
     dom.stageHint = document.getElementById("stage-hint");
+    dom.btnTouchMenu = document.getElementById("btn-touch-menu");
 
     dom.sidebarTabs = document.querySelectorAll(".sidebar-tab");
     dom.sidebarPanels = document.querySelectorAll(".sidebar-panel");
@@ -386,6 +387,10 @@
     state.selectedId = el.id;
     state.editingId = null;
 
+    if (window.innerWidth <= 760 && dom.sidebar) {
+      dom.sidebar.classList.add("collapsed");
+    }
+
     renderCanvas();
     renderLayersPanel();
     pushHistory(prev);
@@ -521,6 +526,9 @@
         h.style.display = showHandles ? "" : "none";
       });
     });
+    if (dom.btnTouchMenu) {
+      dom.btnTouchMenu.classList.toggle("hidden", !state.selectedId || state.previewMode);
+    }
   }
 
   /* =========================================================================
@@ -1190,11 +1198,38 @@
   }
 
   function initCanvasInteractions() {
+    var longPressTimer = null;
+    function clearLongPress() {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+    }
+
     dom.canvas.addEventListener("pointerdown", function (e) {
       if (state.previewMode) return;
       if (e.button !== 0) return;
 
       closeContextMenu();
+      clearLongPress();
+
+      if (e.pointerType === "touch") {
+        var touchNode = e.target.closest(".canvas-element");
+        if (touchNode && !e.target.closest("[data-handle]")) {
+          var touchX = e.clientX;
+          var touchY = e.clientY;
+          var touchId = touchNode.dataset.id;
+          longPressTimer = setTimeout(function () {
+            longPressTimer = null;
+            activeDrag = null;
+            var elTarget = getElementById(touchId);
+            if (elTarget && global.PageCraftContextMenu) {
+              selectElement(elTarget.id);
+              global.PageCraftContextMenu.openForElement(elTarget, touchX, touchY);
+            }
+          }, 480);
+        }
+      }
 
       if (state.editingId) {
         var activeNode = dom.canvasElements.querySelector('[data-id="' + state.editingId + '"]');
@@ -1279,6 +1314,7 @@
         var dx = (e.clientX - activeDrag.pointerX) / state.zoom;
         var dy = (e.clientY - activeDrag.pointerY) / state.zoom;
         if (!activeDrag.moved && Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+        clearLongPress();
         activeDrag.moved = true;
 
         var rawX = activeDrag.startX + dx;
@@ -1376,6 +1412,7 @@
     });
 
     window.addEventListener("pointerup", function () {
+      clearLongPress();
       if (!activeDrag) return;
       if (activeDrag.moved) {
         pushHistory(activeDrag.preSnapshot);
@@ -2154,6 +2191,16 @@
       saveToStorage();
     });
 
+    if (dom.btnTouchMenu) {
+      dom.btnTouchMenu.addEventListener("click", function () {
+        var el = getElementById(state.selectedId);
+        if (!el || !global.PageCraftContextMenu) return;
+        var node = dom.canvasElements.querySelector('[data-id="' + el.id + '"]');
+        var r = node ? node.getBoundingClientRect() : { left: 100, top: 140, width: 120 };
+        global.PageCraftContextMenu.openForElement(el, Math.round(r.left + r.width / 2), Math.round(r.top + 24));
+      });
+    }
+
     // Modal close handlers
     dom.modalClose.addEventListener("click", closeModal);
     dom.modalBackdrop.addEventListener("click", function (e) {
@@ -2280,6 +2327,12 @@
     injectAnimationStyles();
     renderPalette("");
     loadFromStorage();
+    if (window.innerWidth <= 760) {
+      if (dom.sidebar) dom.sidebar.classList.add("collapsed");
+      if (state.page.width > window.innerWidth - 32) {
+        fitZoomToStage();
+      }
+    }
     renderAll();
     initCanvasInteractions();
     initToolbarAndSidebarEvents();
@@ -2374,5 +2427,9 @@
     }
   };
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })(window);

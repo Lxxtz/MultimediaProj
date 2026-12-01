@@ -270,7 +270,7 @@
       "      var t = null;",
       "      window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(applyResponsiveLayout, 60); });",
       "    })();",
-      "  </script>",
+      "  <" + "/script>",
       "</body>",
       "</html>"
     ].join("\n");

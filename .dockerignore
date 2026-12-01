@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+__pycache__
+.venv
+venv
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.streamlit
+streamlit_app.py
+requirements.txt
+start.bat
+start.sh
+README.md
