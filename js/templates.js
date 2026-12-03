@@ -7,120 +7,120 @@
       group: "multimedia",
       groupTitle: "Multimedia",
       label: "Image",
-      sub: "JPG, PNG, SVG, URL",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>'
+      sub: "Photo, SVG, URL",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="1.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>'
     },
     {
       type: "video",
       group: "multimedia",
       groupTitle: "Multimedia",
       label: "Video",
-      sub: "MP4, WebM, Upload",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
+      sub: "MP4, WebM clip",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="1.5"/></svg>'
     },
     {
       type: "audio",
       group: "multimedia",
       groupTitle: "Multimedia",
       label: "Audio",
-      sub: "MP3, WAV, Player",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+      sub: "MP3, WAV player",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
     },
     {
       type: "embed",
       group: "multimedia",
       groupTitle: "Multimedia",
       label: "Embed",
-      sub: "YouTube, Iframe",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+      sub: "YouTube, iframe",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
     },
     {
       type: "heading",
       group: "typography",
       groupTitle: "Typography",
       label: "Heading",
-      sub: "Title / Display",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16M18 4v16M6 12h12"/></svg>'
+      sub: "Display title",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4v16M18 4v16M6 12h12"/></svg>'
     },
     {
       type: "text",
       group: "typography",
       groupTitle: "Typography",
       label: "Text Block",
-      sub: "Paragraph / Copy",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>'
+      sub: "Body copy",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>'
     },
     {
       type: "quote",
       group: "typography",
       groupTitle: "Typography",
       label: "Quote Card",
-      sub: "Callout / Quote",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>'
+      sub: "Callout block",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>'
     },
     {
       type: "button",
       group: "interactive",
-      groupTitle: "Interactive UI",
+      groupTitle: "Interactive",
       label: "Button",
-      sub: "Clickable CTA Link",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><line x1="9" y1="12" x2="15" y2="12"/></svg>'
+      sub: "Link CTA trigger",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="10" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/></svg>'
     },
     {
       type: "navbar",
       group: "interactive",
-      groupTitle: "Interactive UI",
+      groupTitle: "Interactive",
       label: "Navbar",
-      sub: "Header + Submenus",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="18" y2="12"/></svg>'
+      sub: "Menu + submenus",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="1.5"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="18" y2="12"/></svg>'
     },
     {
       type: "dropdown",
       group: "interactive",
-      groupTitle: "Interactive UI",
+      groupTitle: "Interactive",
       label: "Dropdown",
-      sub: "Submenu Button",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M16 7.5l1.5 1.5L19 7.5"/><rect x="3" y="13" width="18" height="7" rx="2" opacity="0.6"/></svg>'
+      sub: "Toggle menu list",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="7" rx="1.5"/><path d="M16 7.5l1.5 1.5L19 7.5"/><rect x="3" y="13" width="18" height="7" rx="1.5" opacity="0.55"/></svg>'
     },
     {
       type: "tabs",
       group: "interactive",
-      groupTitle: "Interactive UI",
+      groupTitle: "Interactive",
       label: "Tabs Panel",
-      sub: "Switchable Content",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5M15 4v5"/></svg>'
+      sub: "Tabbed content",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 4v5M15 4v5"/></svg>'
     },
     {
       type: "accordion",
       group: "interactive",
-      groupTitle: "Interactive UI",
+      groupTitle: "Interactive",
       label: "Accordion",
-      sub: "Expandable FAQ",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>'
+      sub: "Collapsible FAQ",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>'
     },
     {
       type: "shape",
       group: "layout",
-      groupTitle: "Layout & Shapes",
-      label: "Box / Card",
-      sub: "Container / Panel",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/></svg>'
+      groupTitle: "Layout",
+      label: "Container",
+      sub: "Box / card frame",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1.5"/></svg>'
     },
     {
       type: "circle",
       group: "layout",
-      groupTitle: "Layout & Shapes",
-      label: "Circle",
-      sub: "Badge / Accent",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>'
+      groupTitle: "Layout",
+      label: "Badge",
+      sub: "Circular accent",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/></svg>'
     },
     {
       type: "divider",
       group: "layout",
-      groupTitle: "Layout & Shapes",
+      groupTitle: "Layout",
       label: "Divider",
-      sub: "Horizontal Rule",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/></svg>'
+      sub: "Section rule",
+      icon: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="3" y1="12" x2="21" y2="12"/></svg>'
     }
   ];
 

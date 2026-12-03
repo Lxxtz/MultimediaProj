@@ -2,16 +2,16 @@
   "use strict";
 
   var SOCKET_COLORS = {
-    style: "#818cf8",
-    flow: "#f59e0b",
-    action: "#34d399"
+    style: "#e4e4e7",
+    flow: "#a1a1aa",
+    action: "#d4d4d8"
   };
 
   var CATEGORY_META = {
-    target: { label: "Targets", color: "#db2777", bg: "rgba(219, 39, 119, 0.16)" },
-    css: { label: "CSS Effects", color: "#4f46e5", bg: "rgba(79, 70, 229, 0.16)" },
-    trigger: { label: "JS Triggers", color: "#d97706", bg: "rgba(217, 119, 6, 0.16)" },
-    action: { label: "JS Actions", color: "#059669", bg: "rgba(5, 150, 105, 0.16)" }
+    target: { label: "Targets", color: "#f4f4f5", bg: "rgba(255, 255, 255, 0.1)" },
+    css: { label: "CSS Effects", color: "#d4d4d8", bg: "rgba(255, 255, 255, 0.08)" },
+    trigger: { label: "JS Triggers", color: "#a1a1aa", bg: "rgba(255, 255, 255, 0.06)" },
+    action: { label: "JS Actions", color: "#e4e4e7", bg: "rgba(255, 255, 255, 0.07)" }
   };
 
   var TAG_TARGET_OPTIONS = [

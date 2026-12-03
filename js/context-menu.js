@@ -1106,6 +1106,30 @@
     });
     menu.appendChild(centerRow);
 
+    var modRow = document.createElement("div");
+    modRow.className = "ctx-arrange-row";
+    [
+      { label: "Left ½", preset: "half-left" },
+      { label: "Full W", preset: "full-w" },
+      { label: "Right ½", preset: "half-right" },
+      { label: "Node FX", preset: "__fx" }
+    ].forEach(function (m) {
+      var mb = document.createElement("button");
+      mb.type = "button";
+      mb.className = "ctx-mini-btn";
+      mb.textContent = m.label;
+      mb.addEventListener("click", function () {
+        if (m.preset === "__fx") {
+          App.openInNodeFx(el.id);
+        } else if (App.applyModularLayout) {
+          App.applyModularLayout(el.id, m.preset);
+        }
+        App.closeContextMenu();
+      });
+      modRow.appendChild(mb);
+    });
+    menu.appendChild(modRow);
+
     addSep(menu);
     addItem(menu, "Duplicate", "Ctrl+D", function () {
       App.duplicateElement(el.id);

@@ -152,6 +152,7 @@
           </svg>
           <span>Export HTML</span>
         </button>
+        <button id="btn-shortcuts" class="icon-btn" title="Keyboard shortcuts &amp; layout tips" aria-label="Keyboard shortcuts">?</button>
       </div>
     </header>
 
@@ -178,12 +179,7 @@
           <div id="component-palette" class="component-palette"></div>
 
           <div class="sidebar-tip">
-            <strong>Quick Tips</strong>
-            <ul>
-              <li>Click or drag any item onto the webpage.</li>
-              <li>Drag edges or corners to resize freely.</li>
-              <li><strong>Right-click</strong> any element to edit &amp; style it.</li>
-            </ul>
+            <span>Click or drag to place • Right-click elements to style • Hold Alt while dragging to bypass snap</span>
           </div>
         </div>
 
@@ -250,6 +246,10 @@
                 <span>Auto-align elements on screen size change</span>
               </label>
               <button id="btn-auto-align-now" type="button" class="btn btn-secondary btn-sm" style="margin-top: 6px;">Reflow &amp; Align Layout Now</button>
+              <div class="two-col-inputs" style="margin-top: 2px;">
+                <button id="btn-snap-all-grid" type="button" class="btn btn-secondary btn-sm">Snap to Grid</button>
+                <button id="btn-tidy-stack" type="button" class="btn btn-secondary btn-sm">Tidy Stack</button>
+              </div>
             </div>
 
             <div class="setting-group">
@@ -272,6 +272,8 @@
           </div>
         </div>
       </aside>
+
+      <div id="sidebar-resizer" class="panel-resizer" title="Drag to resize sidebar • Double-click to reset" aria-hidden="true"></div>
 
       <!-- Workspace Stage -->
       <main id="stage-scroll" class="stage-scroll">
@@ -307,6 +309,26 @@
           </div>
         </div>
 
+        <div id="selection-inspector-bar" class="selection-inspector-bar hidden" aria-label="Selected element layout controls">
+          <div class="sib-fields">
+            <label class="sib-field"><span>X</span><input id="sib-x" type="number" step="1" /></label>
+            <label class="sib-field"><span>Y</span><input id="sib-y" type="number" step="1" /></label>
+            <label class="sib-field"><span>W</span><input id="sib-w" type="number" min="20" step="2" /></label>
+            <label class="sib-field"><span>H</span><input id="sib-h" type="number" min="16" step="2" /></label>
+            <label class="sib-field"><span>°</span><input id="sib-rot" type="number" min="-180" max="180" step="1" /></label>
+          </div>
+          <div class="sib-divider"></div>
+          <div class="sib-actions">
+            <button type="button" class="sib-btn" data-sib-act="half-left" title="Snap to Left Half column">Left ½</button>
+            <button type="button" class="sib-btn" data-sib-act="full-w" title="Stretch Full Canvas Width">Full W</button>
+            <button type="button" class="sib-btn" data-sib-act="half-right" title="Snap to Right Half column">Right ½</button>
+            <button type="button" class="sib-btn" data-sib-act="center-x" title="Center Horizontally">Center</button>
+            <button type="button" class="sib-btn" data-sib-act="dup" title="Duplicate (Ctrl+D)">Dup</button>
+            <button type="button" class="sib-btn" data-sib-act="node-fx" title="Customize in Node FX">FX</button>
+            <button type="button" class="sib-btn" data-sib-act="del" title="Delete (Del)">✕</button>
+          </div>
+        </div>
+
         <div id="stage-hint" class="stage-hint">
           <span>Select to move &amp; resize</span>
           <span class="dot">•</span>
@@ -339,19 +361,21 @@
         </div>
 
         <div class="ne-recipes-box">
-          <div class="ne-cat-title"><span>1-Click Professional Recipes</span></div>
+          <div class="ne-cat-title"><span>1-Click Recipes</span></div>
           <div class="ne-recipes-grid">
-            <button type="button" class="ne-recipe-btn" data-node-recipe="elevated_cards">🏢 Elevated Cards + Hover</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="navbar_fx">🧭 Navbar Submenu + Accent</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="btn_audio">🔊 Button Plays Media + Toast</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="image_frame">🖼️ Crisp Frame &amp; Shadow Images</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="hero_motion">✨ Hero Gradient + Entrance FX</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="theme_toggle">🌓 Click Button Flips Card Theme</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="elevated_cards">Card Surface &amp; Hover</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="navbar_fx">Navbar Submenus &amp; Bar</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="btn_audio">Click → Media &amp; Toast</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="image_frame">Framed Image Shadow</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="hero_motion">Hero Type &amp; Motion</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="theme_toggle">Click → Light / Dark Card</button>
           </div>
         </div>
 
         <div id="node-palette-list" class="ne-palette-list"></div>
       </aside>
+
+      <div id="node-sidebar-resizer" class="panel-resizer" title="Drag to resize Node Library • Double-click to reset" aria-hidden="true"></div>
 
       <section id="node-graph-stage" class="node-graph-stage" aria-label="Node graph canvas">
         <div id="node-graph-world" class="node-graph-world">
@@ -360,16 +384,16 @@
         </div>
 
         <div class="ne-guide-bar" aria-label="Workflow guide">
-          <span class="ne-guide-step"><i style="background:#818cf8;"></i> CSS FX</span>
+          <span class="ne-guide-step"><i style="background:#f4f4f5;"></i> CSS FX</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#db2777;"></i> Target</span>
+          <span class="ne-guide-step"><i style="background:#a1a1aa;"></i> Target</span>
           <span class="ne-guide-sep">|</span>
-          <span class="ne-guide-step"><i style="background:#f59e0b;"></i> Trigger</span>
+          <span class="ne-guide-step"><i style="background:#d4d4d8;"></i> Trigger</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#34d399;"></i> Action</span>
+          <span class="ne-guide-step"><i style="background:#71717a;"></i> Action</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#db2777;"></i> Target</span>
-          <span class="ne-guide-hint">Drag or click ports to connect</span>
+          <span class="ne-guide-step"><i style="background:#a1a1aa;"></i> Target</span>
+          <span class="ne-guide-hint">Drag or click ports to wire</span>
         </div>
 
         <div id="node-empty-hint" class="ne-empty-hint">
@@ -396,6 +420,8 @@
 
         <div id="node-status-badge" class="ne-status-badge">0 nodes • 0 wires</div>
       </section>
+
+      <div id="node-preview-resizer" class="panel-resizer" title="Drag to resize Live Preview • Double-click to reset" aria-hidden="true"></div>
 
       <!-- Live Interactive Preview Split Pane -->
       <aside id="node-live-preview-pane" class="node-live-preview-pane" aria-label="Live node preview">

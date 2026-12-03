@@ -813,7 +813,7 @@
 
       var def = Compiler.NODE_DEFINITIONS[fromNode.type];
       var portDef = def && def.outputs && def.outputs[lnk.fromPort];
-      var color = Compiler.SOCKET_COLORS[(portDef && portDef.type) || "style"] || "#818cf8";
+      var color = Compiler.SOCKET_COLORS[(portDef && portDef.type) || "style"] || "#d4d4d8";
       var d = makeBezierPath(p1.x, p1.y, p2.x, p2.y);
 
       var group = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -1485,6 +1485,12 @@
     renderLivePreview: renderLivePreview,
     cleanupLivePreview: cleanupLivePreview,
     toggleLivePreview: toggleLivePreview,
+    handleLayoutResize: function () {
+      renderWires();
+      if (livePreviewVisible) {
+        applyLivePreviewScale(lastPreviewSize.width, lastPreviewSize.height);
+      }
+    },
     loadRecipe: loadRecipe,
     addNodeAt: addNodeAt,
     deleteSelectedNode: function () {

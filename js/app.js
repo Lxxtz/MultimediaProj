@@ -70,10 +70,21 @@
     dom.btnClear = document.getElementById("btn-clear");
     dom.btnPreview = document.getElementById("btn-preview");
     dom.btnExport = document.getElementById("btn-export");
+    dom.btnShortcuts = document.getElementById("btn-shortcuts");
     dom.btnExitPreview = document.getElementById("btn-exit-preview");
     dom.previewExitBar = document.getElementById("preview-exit-bar");
     dom.stageHint = document.getElementById("stage-hint");
     dom.btnTouchMenu = document.getElementById("btn-touch-menu");
+    dom.selectionInspectorBar = document.getElementById("selection-inspector-bar");
+    dom.sibX = document.getElementById("sib-x");
+    dom.sibY = document.getElementById("sib-y");
+    dom.sibW = document.getElementById("sib-w");
+    dom.sibH = document.getElementById("sib-h");
+    dom.sibRot = document.getElementById("sib-rot");
+    dom.sidebarResizer = document.getElementById("sidebar-resizer");
+    dom.nodeSidebarResizer = document.getElementById("node-sidebar-resizer");
+    dom.nodePreviewResizer = document.getElementById("node-preview-resizer");
+    dom.nodeLivePane = document.getElementById("node-live-preview-pane");
 
     dom.sidebarTabs = document.querySelectorAll(".sidebar-tab");
     dom.sidebarPanels = document.querySelectorAll(".sidebar-panel");
@@ -93,6 +104,8 @@
     dom.pageFontFamily = document.getElementById("page-font-family");
     dom.pageStageBg = document.getElementById("page-stage-bg");
     dom.btnAutoAlignNow = document.getElementById("btn-auto-align-now");
+    dom.btnSnapAllGrid = document.getElementById("btn-snap-all-grid");
+    dom.btnTidyStack = document.getElementById("btn-tidy-stack");
     dom.btnEmptyTemplates = document.getElementById("btn-empty-templates");
 
     dom.stageScroll = document.getElementById("stage-scroll");
@@ -286,8 +299,11 @@
         btn.title = "Click or drag to add " + item.label;
         btn.innerHTML =
           '<span class="palette-icon">' + item.icon + '</span>' +
-          '<span class="palette-label">' + Media.escapeHtml(item.label) + '</span>' +
-          '<span class="palette-sub">' + Media.escapeHtml(item.sub) + '</span>';
+          '<span class="palette-meta">' +
+            '<span class="palette-label">' + Media.escapeHtml(item.label) + '</span>' +
+            '<span class="palette-sub">' + Media.escapeHtml(item.sub) + '</span>' +
+          '</span>' +
+          '<span class="palette-add" aria-hidden="true">+</span>';
 
         btn.addEventListener("click", function () {
           addElementCentered(item.type);
@@ -343,14 +359,21 @@
           labelText = el.title.slice(0, 22);
         }
 
+        var lockSvg = el.locked
+          ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 7.8-1"/></svg>';
+        var eyeSvg = el.hidden
+          ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94M1 1l22 22"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+
         row.innerHTML =
           '<span class="layer-type-tag">' + Media.escapeHtml(el.type) + '</span>' +
           '<span class="layer-name">' + Media.escapeHtml(labelText) + '</span>' +
           '<div class="layer-actions">' +
             '<button class="layer-btn" data-act="up" title="Bring Forward">↑</button>' +
             '<button class="layer-btn" data-act="down" title="Send Backward">↓</button>' +
-            '<button class="layer-btn' + (el.locked ? " active" : "") + '" data-act="lock" title="Lock/Unlock">' + (el.locked ? "🔒" : "🔓") + '</button>' +
-            '<button class="layer-btn' + (el.hidden ? " active" : "") + '" data-act="hide" title="Show/Hide">' + (el.hidden ? "🚫" : "👁") + '</button>' +
+            '<button class="layer-btn' + (el.locked ? " active" : "") + '" data-act="lock" title="Lock/Unlock">' + lockSvg + '</button>' +
+            '<button class="layer-btn' + (el.hidden ? " active" : "") + '" data-act="hide" title="Show/Hide">' + eyeSvg + '</button>' +
             '<button class="layer-btn" data-act="del" title="Delete">✕</button>' +
           '</div>';
 
@@ -560,6 +583,116 @@
     if (dom.btnTouchMenu) {
       dom.btnTouchMenu.classList.toggle("hidden", !state.selectedId || state.previewMode);
     }
+    updateSelectionInspector();
+  }
+
+  function updateSelectionInspector() {
+    if (!dom.selectionInspectorBar) return;
+    var el = getElementById(state.selectedId);
+    var show = Boolean(el && !state.previewMode && state.workspaceMode === "design");
+    dom.selectionInspectorBar.classList.toggle("hidden", !show);
+    if (!show) return;
+    if (dom.sibX) dom.sibX.value = Math.round(el.x || 0);
+    if (dom.sibY) dom.sibY.value = Math.round(el.y || 0);
+    if (dom.sibW) dom.sibW.value = Math.round(el.width || 0);
+    if (dom.sibH) dom.sibH.value = Math.round(el.height || 0);
+    if (dom.sibRot) dom.sibRot.value = Math.round(el.rotation || 0);
+  }
+
+  function applyModularLayout(id, preset) {
+    var el = getElementById(id);
+    if (!el || el.locked) return;
+    var prev = snapshotState();
+    var pad = 24;
+    var innerW = Math.max(200, state.page.width - pad * 2);
+    var halfW = Math.round((innerW - 16) / 2);
+
+    if (preset === "full-w") {
+      el.x = pad;
+      el.width = innerW;
+    } else if (preset === "half-left") {
+      el.x = pad;
+      el.width = halfW;
+    } else if (preset === "half-right") {
+      el.x = pad + halfW + 16;
+      el.width = halfW;
+    } else if (preset === "center-x") {
+      el.x = Math.round((state.page.width - el.width) / 2);
+    }
+
+    var node = dom.canvasElements.querySelector('[data-id="' + el.id + '"]');
+    if (node) applyBoxGeometry(node, el);
+    updateSelectionInspector();
+    pushHistory(prev);
+  }
+
+  function snapAllElementsToGrid() {
+    if (!state.elements.length) return;
+    var step = Math.max(4, Number(state.page.gridSize) || 24);
+    var prev = snapshotState();
+    state.elements.forEach(function (el) {
+      if (el.locked) return;
+      el.x = Math.round(el.x / step) * step;
+      el.y = Math.round(el.y / step) * step;
+      el.width = Math.max(28, Math.round(el.width / step) * step);
+      el.height = Math.max(18, Math.round(el.height / step) * step);
+    });
+    renderCanvas();
+    updateSelectionInspector();
+    pushHistory(prev);
+    showToast("Snapped layout to " + step + "px grid");
+  }
+
+  function tidyStackElements() {
+    if (!state.elements.length) return;
+    var prev = snapshotState();
+    var sorted = state.elements.slice().sort(function (a, b) {
+      return a.y - b.y || a.x - b.x;
+    });
+    var gap = 20;
+    var cursorY = 24;
+    for (var i = 0; i < sorted.length; i++) {
+      var cur = sorted[i];
+      if (cur.hidden) continue;
+      // Preserve side-by-side items already aligned within 16px on Y
+      var row = [cur];
+      while (i + 1 < sorted.length && Math.abs(sorted[i + 1].y - cur.y) <= 16) {
+        i += 1;
+        row.push(sorted[i]);
+      }
+      var rowMaxH = 0;
+      row.forEach(function (item) {
+        if (!item.locked) {
+          item.y = cursorY;
+        }
+        rowMaxH = Math.max(rowMaxH, item.height);
+      });
+      cursorY += rowMaxH + gap;
+    }
+    state.page.height = Math.max(state.page.height, cursorY + 24);
+    renderAll();
+    pushHistory(prev);
+    showToast("Stacked rows cleanly (" + gap + "px gap)");
+  }
+
+  function openShortcutsModal() {
+    var rows = [
+      ["Ctrl / Cmd + Z", "Undo last action"],
+      ["Ctrl / Cmd + Y / Shift+Z", "Redo action"],
+      ["Ctrl / Cmd + D", "Duplicate selected element"],
+      ["Ctrl / Cmd + C / V", "Copy / Paste selected element"],
+      ["Arrow Keys", "Nudge selected 1px (Shift = 10px)"],
+      ["Hold Alt + Drag", "Temporarily bypass smart snap"],
+      ["Hold Shift + Corner Drag", "Preserve element aspect ratio"],
+      ["Double-Click Split Divider", "Reset panel width to default"],
+      ["Ctrl / Cmd + B", "Toggle active left sidebar"],
+      ["Delete / Backspace", "Remove selected element or node"]
+    ];
+    var html = '<div class="shortcuts-list">' + rows.map(function (r) {
+      return '<div class="shortcut-row"><kbd>' + Media.escapeHtml(r[0]) + '</kbd><span>' + Media.escapeHtml(r[1]) + '</span></div>';
+    }).join("") + '</div>';
+    openModal("Keyboard Shortcuts & Workspace Tips", html, '<button type="button" class="btn btn-primary" id="m-close-keys">Done</button>');
+    document.getElementById("m-close-keys").addEventListener("click", closeModal);
   }
 
   /* =========================================================================
@@ -1568,6 +1701,7 @@
       activeDrag = null;
       clearSnapGuides();
       hideSelectionHud();
+      updateSelectionInspector();
     });
 
     // Double-click to edit text or media source
@@ -2564,6 +2698,50 @@
     if (dom.btnAutoAlignNow) {
       dom.btnAutoAlignNow.addEventListener("click", autoAlignCurrentLayout);
     }
+    if (dom.btnSnapAllGrid) {
+      dom.btnSnapAllGrid.addEventListener("click", snapAllElementsToGrid);
+    }
+    if (dom.btnTidyStack) {
+      dom.btnTidyStack.addEventListener("click", tidyStackElements);
+    }
+    if (dom.btnShortcuts) {
+      dom.btnShortcuts.addEventListener("click", openShortcutsModal);
+    }
+    if (dom.selectionInspectorBar) {
+      var syncNumericField = function (inp, propKey, minVal) {
+        if (!inp) return;
+        inp.addEventListener("change", function () {
+          var el = getElementById(state.selectedId);
+          if (!el || el.locked) return;
+          var prev = snapshotState();
+          var v = Number(inp.value);
+          if (!isFinite(v)) v = el[propKey] || 0;
+          if (minVal != null) v = Math.max(minVal, v);
+          el[propKey] = Math.round(v);
+          var node = dom.canvasElements.querySelector('[data-id="' + el.id + '"]');
+          if (node) applyBoxGeometry(node, el);
+          updateSelectionInspector();
+          pushHistory(prev);
+        });
+      };
+      syncNumericField(dom.sibX, "x");
+      syncNumericField(dom.sibY, "y");
+      syncNumericField(dom.sibW, "width", 20);
+      syncNumericField(dom.sibH, "height", 16);
+      syncNumericField(dom.sibRot, "rotation");
+
+      dom.selectionInspectorBar.querySelectorAll("[data-sib-act]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = getElementById(state.selectedId);
+          if (!el) return;
+          var act = btn.dataset.sibAct;
+          if (act === "dup") duplicateElement(el.id);
+          else if (act === "del") deleteElement(el.id);
+          else if (act === "node-fx") openInNodeFx(el.id);
+          else applyModularLayout(el.id, act);
+        });
+      });
+    }
     dom.pageHeightInput.addEventListener("change", function () {
       var prev = snapshotState();
       state.page.height = clamp(Number(dom.pageHeightInput.value) || 760, 400, 6000);
@@ -2764,6 +2942,90 @@
     document.head.appendChild(style);
   }
 
+  function initResizableSplitters() {
+    var LAYOUT_KEY = "pagecraft_layout_prefs_v1";
+    var prefs = {};
+    try {
+      prefs = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}");
+    } catch (e) {
+      prefs = {};
+    }
+    function savePrefs() {
+      try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+
+    function bindSplitter(resizerEl, panelEl, opt) {
+      if (!resizerEl || !panelEl) return;
+      if (prefs[opt.prefKey] && window.innerWidth > 760) {
+        panelEl.style.width = clamp(prefs[opt.prefKey], opt.minW, opt.maxW) + "px";
+      }
+      resizerEl.addEventListener("dblclick", function () {
+        panelEl.style.width = opt.defaultW + "px";
+        delete prefs[opt.prefKey];
+        savePrefs();
+        if (opt.onResize) opt.onResize();
+      });
+      resizerEl.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        var startX = e.clientX;
+        var startW = panelEl.getBoundingClientRect().width || opt.defaultW;
+        resizerEl.classList.add("dragging");
+        panelEl.style.transition = "none";
+
+        function onMove(mv) {
+          var dx = opt.fromRight ? (startX - mv.clientX) : (mv.clientX - startX);
+          var maxAllowed = typeof opt.dynamicMax === "function" ? opt.dynamicMax() : opt.maxW;
+          var nextW = Math.round(clamp(startW + dx, opt.minW, maxAllowed));
+          panelEl.style.width = nextW + "px";
+          prefs[opt.prefKey] = nextW;
+          if (opt.onResize) opt.onResize();
+        }
+        function onUp() {
+          resizerEl.classList.remove("dragging");
+          panelEl.style.transition = "";
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          savePrefs();
+          if (opt.onResize) opt.onResize();
+        }
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+    }
+
+    bindSplitter(dom.sidebarResizer, dom.sidebar, {
+      prefKey: "sidebarW",
+      defaultW: 268,
+      minW: 204,
+      maxW: 420
+    });
+    bindSplitter(dom.nodeSidebarResizer, dom.nodeSidebar, {
+      prefKey: "nodeSidebarW",
+      defaultW: 256,
+      minW: 204,
+      maxW: 380,
+      onResize: function () {
+        if (global.PageCraftNodeEditor && global.PageCraftNodeEditor.handleLayoutResize) {
+          global.PageCraftNodeEditor.handleLayoutResize();
+        }
+      }
+    });
+    bindSplitter(dom.nodePreviewResizer, dom.nodeLivePane, {
+      prefKey: "nodePreviewW",
+      defaultW: 440,
+      minW: 280,
+      maxW: 900,
+      dynamicMax: function () { return Math.max(360, Math.round(window.innerWidth * 0.62)); },
+      fromRight: true,
+      onResize: function () {
+        if (global.PageCraftNodeEditor && global.PageCraftNodeEditor.handleLayoutResize) {
+          global.PageCraftNodeEditor.handleLayoutResize();
+        }
+      }
+    });
+  }
+
   function init() {
     cacheDom();
     injectAnimationStyles();
@@ -2775,6 +3037,7 @@
         fitZoomToStage();
       }
     }
+    initResizableSplitters();
     renderAll();
     initCanvasInteractions();
     initToolbarAndSidebarEvents();
@@ -2884,8 +3147,12 @@
       }
       var node = dom.canvasElements.querySelector('[data-id="' + id + '"]');
       if (node) applyBoxGeometry(node, el);
+      updateSelectionInspector();
       pushHistory(prev);
-    }
+    },
+    applyModularLayout: applyModularLayout,
+    snapAllElementsToGrid: snapAllElementsToGrid,
+    tidyStackElements: tidyStackElements
   };
 
   if (document.readyState === "loading") {
