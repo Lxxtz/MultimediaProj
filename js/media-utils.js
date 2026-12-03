@@ -75,6 +75,34 @@
           '<path d="M0 370 Q 220 340 430 370 T 800 365 L800 520 L0 520 Z" fill="#270c04" opacity="0.82"/>' +
           '</svg>'
       )
+    },
+    {
+      name: "Cyber Synth",
+      src: svgToDataUrl(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">' +
+          '<defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#090d16"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f766e"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="800" height="520" fill="url(#g5)"/>' +
+          '<circle cx="400" cy="210" r="95" fill="#22d3ee" opacity="0.22"/>' +
+          '<circle cx="400" cy="210" r="62" fill="#f43f5e" opacity="0.62"/>' +
+          '<path d="M0 360 L800 360 M0 400 L800 400 M0 450 L800 450 M400 310 L0 520 M400 310 L260 520 M400 310 L540 520 M400 310 L800 520" stroke="#38bdf8" stroke-width="2" opacity="0.45" fill="none"/>' +
+          '</svg>'
+      )
+    },
+    {
+      name: "Monochrome Peaks",
+      src: svgToDataUrl(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">' +
+          '<defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#141414"/><stop offset="55%" stop-color="#383838"/><stop offset="100%" stop-color="#737373"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="800" height="520" fill="url(#g6)"/>' +
+          '<circle cx="620" cy="125" r="56" fill="#e5e5e5" opacity="0.88"/>' +
+          '<path d="M0 390 L180 230 L330 340 L510 190 L800 410 L800 520 L0 520 Z" fill="#1f1f1f" opacity="0.72"/>' +
+          '<path d="M0 440 L240 300 L420 400 L640 270 L800 390 L800 520 L0 520 Z" fill="#0a0a0a" opacity="0.92"/>' +
+          '</svg>'
+      )
     }
   ];
 
@@ -235,7 +263,7 @@
           ctx.font = "600 20px sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("Sample Motion Clip", 240, 132);
-          ctx.fillStyle = "rgba(203,213,225,0.85)";
+          ctx.fillStyle = "rgba(212,212,212,0.85)";
           ctx.font = "13px sans-serif";
           ctx.fillText("Right-click to upload MP4 / WebM or paste URL", 240, 158);
 
@@ -324,10 +352,10 @@
 
   var SHADOW_PRESETS = [
     { value: "none", label: "None", css: "none" },
-    { value: "soft", label: "Soft", css: "0 4px 14px rgba(15, 23, 42, 0.12)" },
-    { value: "medium", label: "Medium", css: "0 14px 34px rgba(15, 23, 42, 0.22)" },
-    { value: "deep", label: "Deep", css: "0 24px 54px rgba(15, 23, 42, 0.34)" },
-    { value: "glow", label: "Accent Glow", css: "0 0 0 3px rgba(99, 102, 241, 0.35), 0 14px 32px rgba(79, 70, 229, 0.28)" }
+    { value: "soft", label: "Soft", css: "0 4px 14px rgba(0, 0, 0, 0.12)" },
+    { value: "medium", label: "Medium", css: "0 14px 34px rgba(0, 0, 0, 0.22)" },
+    { value: "deep", label: "Deep", css: "0 24px 54px rgba(0, 0, 0, 0.34)" },
+    { value: "glow", label: "Ring Glow", css: "0 0 0 3px rgba(120, 120, 120, 0.35), 0 14px 32px rgba(0, 0, 0, 0.28)" }
   ];
 
   function formatBoxShadow(el) {

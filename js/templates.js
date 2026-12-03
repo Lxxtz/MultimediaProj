@@ -169,7 +169,7 @@
           fontStyle: "normal",
           textDecoration: "none",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          color: "#0f172a",
+          color: "#141414",
           bgColor: "transparent",
           textAlign: "left",
           padding: 8
@@ -186,7 +186,7 @@
           fontStyle: "normal",
           textDecoration: "none",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          color: "#334155",
+          color: "#404040",
           bgColor: "transparent",
           textAlign: "left",
           padding: 8
@@ -204,11 +204,11 @@
           fontStyle: "italic",
           textDecoration: "none",
           fontFamily: "Georgia, serif",
-          color: "#1e293b",
-          bgColor: "#f1f5f9",
-          accentColor: "#6366f1",
+          color: "#1f1f1f",
+          bgColor: "#f2f2f2",
+          accentColor: "#404040",
           textAlign: "left",
-          borderRadius: 12
+          borderRadius: 4
         };
         break;
       case "button":
@@ -225,8 +225,8 @@
           textDecoration: "none",
           fontFamily: "system-ui, -apple-system, sans-serif",
           color: "#ffffff",
-          bgColor: "#4f46e5",
-          borderRadius: 10,
+          bgColor: "#141414",
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -284,10 +284,10 @@
           volume: 0.9,
           playbackRate: 1,
           styleMode: "card",
-          bgColor: "#111827",
-          color: "#f8fafc",
-          accentColor: "#6366f1",
-          borderRadius: 14,
+          bgColor: "#141414",
+          color: "#f5f5f5",
+          accentColor: "#737373",
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -299,7 +299,7 @@
           embedUrl: "",
           rawHtml: "",
           allowFullscreen: true,
-          borderRadius: 10,
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -309,10 +309,10 @@
           width: 280,
           height: 180,
           shapeKind: "rounded",
-          bgColor: "#eef2ff",
-          borderColor: "#c7d2fe",
+          bgColor: "#f2f2f2",
+          borderColor: "#d4d4d4",
           borderWidth: 1,
-          borderRadius: 16
+          borderRadius: 4
         };
         break;
       case "circle":
@@ -321,7 +321,7 @@
           width: 140,
           height: 140,
           shapeKind: "circle",
-          bgColor: "#6366f1",
+          bgColor: "#404040",
           borderColor: "transparent",
           borderWidth: 0,
           borderRadius: 9999
@@ -332,7 +332,7 @@
           name: "Divider",
           width: 460,
           height: 24,
-          lineColor: "#cbd5e1",
+          lineColor: "#cccccc",
           lineThickness: 2,
           lineStyle: "solid"
         };
@@ -365,15 +365,15 @@
             },
             { label: "Contact", href: "#contact", submenu: [] }
           ],
-          bgColor: "#0f172a",
-          color: "#f8fafc",
+          bgColor: "#141414",
+          color: "#f5f5f5",
           submenuBg: "#ffffff",
-          submenuText: "#0f172a",
-          accentColor: "#2563eb",
+          submenuText: "#141414",
+          accentColor: "#404040",
           triggerMode: "hover",
           fontSize: 15,
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderRadius: 10,
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -390,15 +390,15 @@
             { label: "Contact Sales", href: "#contact" }
           ],
           bgColor: "#ffffff",
-          color: "#0f172a",
-          borderColor: "#cbd5e1",
+          color: "#141414",
+          borderColor: "#cccccc",
           submenuBg: "#ffffff",
-          submenuText: "#0f172a",
-          accentColor: "#2563eb",
+          submenuText: "#141414",
+          accentColor: "#404040",
           triggerMode: "click",
           fontSize: 14,
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderRadius: 8,
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -423,12 +423,12 @@
             }
           ],
           bgColor: "#ffffff",
-          color: "#0f172a",
-          borderColor: "#e2e8f0",
-          accentColor: "#2563eb",
+          color: "#141414",
+          borderColor: "#dcdcdc",
+          accentColor: "#141414",
           fontSize: 14,
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderRadius: 10,
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -453,12 +453,12 @@
             }
           ],
           bgColor: "#ffffff",
-          color: "#0f172a",
-          borderColor: "#e2e8f0",
-          accentColor: "#2563eb",
+          color: "#141414",
+          borderColor: "#dcdcdc",
+          accentColor: "#141414",
           fontSize: 14,
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderRadius: 10,
+          borderRadius: 4,
           shadow: true
         };
         break;
@@ -494,7 +494,7 @@
     if (el.type === "navbar") {
       var items = normalizeNavbarItems(el);
       var subBg = el.submenuBg || "#ffffff";
-      var subText = el.submenuText || "#0f172a";
+      var subText = el.submenuText || "#141414";
       var trig = el.triggerMode || "hover";
 
       var linksHtml = items
@@ -522,7 +522,7 @@
         .join("");
 
       return (
-        '<nav data-font-target="1" class="el-navbar-wrap" style="background:' + (el.bgColor || "#0f172a") + ';color:' + (el.color || "#f8fafc") +
+        '<nav data-font-target="1" class="el-navbar-wrap" style="background:' + (el.bgColor || "#141414") + ';color:' + (el.color || "#f5f5f5") +
         ';font-size:' + (el.fontSize || 15) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';border-radius:' + radius + ';">' +
           '<span class="el-navbar-brand">' + Media.escapeHtml(el.brandText || "Brand") + "</span>" +
           '<div class="el-navbar-links">' + linksHtml + "</div>" +
@@ -533,7 +533,7 @@
     if (el.type === "dropdown") {
       var ddItems = Array.isArray(el.items) ? el.items : [];
       var ddSubBg = el.submenuBg || "#ffffff";
-      var ddSubText = el.submenuText || "#0f172a";
+      var ddSubText = el.submenuText || "#141414";
       var ddList = ddItems
         .map(function (it) {
           return '<a class="pc-submenu-link" href="' + Media.escapeAttr(it.href || "#") + '" style="color:' + ddSubText + ';">' + Media.escapeHtml(it.label) + "</a>";
@@ -543,7 +543,7 @@
       return (
         '<div class="pc-dropdown-wrap" data-trigger="' + Media.escapeAttr(el.triggerMode || "click") + '">' +
           '<button type="button" data-font-target="1" class="pc-dropdown-trigger" style="background:' + (el.bgColor || "#ffffff") +
-          ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#cbd5e1") +
+          ';color:' + (el.color || "#141414") + ';border:1px solid ' + (el.borderColor || "#cccccc") +
           ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
             '<span>' + Media.escapeHtml(el.label || "Menu") + "</span>" +
             '<span style="font-size:0.8em;opacity:0.7;">▾</span>' +
@@ -556,7 +556,7 @@
     if (el.type === "tabs") {
       var tabList = Array.isArray(el.tabs) ? el.tabs : [];
       var actIdx = Math.max(0, Math.min(tabList.length - 1, Number(el.activeIndex) || 0));
-      var accent = el.accentColor || "#2563eb";
+      var accent = el.accentColor || "#141414";
       var barHtml = tabList
         .map(function (t, i) {
           var active = i === actIdx;
@@ -581,7 +581,7 @@
 
       return (
         '<div data-font-target="1" class="pc-tabs-wrap" data-accent="' + Media.escapeAttr(accent) + '" style="background:' + (el.bgColor || "#ffffff") +
-        ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#e2e8f0") +
+        ';color:' + (el.color || "#141414") + ';border:1px solid ' + (el.borderColor || "#dcdcdc") +
         ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
           '<div class="pc-tabs-bar">' + barHtml + "</div>" +
           '<div class="pc-tabs-panels">' + panelsHtml + "</div>" +
@@ -609,7 +609,7 @@
 
       return (
         '<div data-font-target="1" class="pc-accordion-wrap" style="background:' + (el.bgColor || "#ffffff") +
-        ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#e2e8f0") +
+        ';color:' + (el.color || "#141414") + ';border:1px solid ' + (el.borderColor || "#dcdcdc") +
         ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
           accHtml +
         "</div>"
@@ -836,6 +836,7 @@
             height: 48,
             text: "Launch Workspace",
             bgColor: "#6366f1",
+            color: "#ffffff",
             borderRadius: 99,
             animation: anim("bounceIn", 0.25, 0.7, "1", "glow")
           }),
@@ -1067,6 +1068,7 @@
             height: 50,
             text: "Get Tour Tickets",
             bgColor: "#ec4899",
+            color: "#ffffff",
             borderRadius: 99,
             animation: anim("pulse", 0.5, 2.2, "infinite", "glow", "ease-in-out")
           })
@@ -1300,6 +1302,344 @@
             bgColor: "#0ea5e9",
             borderRadius: 12,
             animation: anim("slideUp", 0.44, 0.55, "1", "lift")
+          })
+        ]
+      },
+      {
+        id: "aurora-fintech",
+        badge: "Showcase + FX",
+        name: "Aurora Glass Fintech Showcase",
+        description: "Flagship glassmorphism cards, animated KPI counter, interactive tabs, and wired Node FX behaviors.",
+        page: {
+          title: "Kinetix Finance — Autonomous Treasury",
+          width: 1120,
+          height: 920,
+          background: "radial-gradient(circle at 15% 15%, #312e81 0%, #0f172a 55%, #020617 100%)"
+        },
+        elements: [
+          createDefaultElement("navbar", 48, 24, {
+            width: 1024,
+            height: 62,
+            brandText: "KINETIX",
+            bgColor: "#0f172a",
+            color: "#f8fafc",
+            accentColor: "#22d3ee",
+            borderRadius: 14,
+            animation: anim("slideDown", 0, 0.5)
+          }),
+          createDefaultElement("heading", 56, 122, {
+            width: 580,
+            height: 112,
+            text: "Programmable Capital at Global Scale",
+            fontSize: 44,
+            color: "#ffffff",
+            animation: anim("blurIn", 0.08, 0.7)
+          }),
+          createDefaultElement("text", 56, 244, {
+            width: 540,
+            height: 76,
+            text: "Real-time liquidity orchestration, automated yield routing, and frosted glass telemetry widgets pre-wired in Node FX.",
+            fontSize: 16,
+            color: "#cbd5e1",
+            animation: anim("fadeIn", 0.16, 0.65)
+          }),
+          createDefaultElement("button", 56, 338, {
+            width: 196,
+            height: 48,
+            text: "Trigger Live Burst",
+            bgColor: "#06b6d4",
+            color: "#082f49",
+            borderRadius: 99,
+            animation: anim("popUp", 0.22, 0.6, "1", "glow")
+          }),
+          createDefaultElement("image", 648, 118, {
+            width: 424,
+            height: 270,
+            src: Media.PRESET_IMAGES[0].src,
+            alt: "Aurora Liquidity Visual",
+            borderRadius: 20,
+            animation: anim("zoomIn", 0.14, 0.75, "1", "shineSweep")
+          }),
+          createDefaultElement("shape", 56, 426, {
+            width: 316,
+            height: 148,
+            bgColor: "rgba(30, 41, 59, 0.72)",
+            borderColor: "rgba(56, 189, 248, 0.35)",
+            borderRadius: 18,
+            shadow: true,
+            animation: anim("riseIn", 0.18, 0.65, "1", "lift")
+          }),
+          createDefaultElement("heading", 78, 446, {
+            width: 270,
+            height: 46,
+            text: "$482M",
+            fontSize: 34,
+            color: "#38bdf8"
+          }),
+          createDefaultElement("text", 78, 498, {
+            width: 270,
+            height: 54,
+            text: "Daily automated treasury volume settled with sub-second finality.",
+            fontSize: 13.5,
+            color: "#cbd5e1"
+          }),
+          createDefaultElement("shape", 402, 426, {
+            width: 316,
+            height: 148,
+            bgColor: "rgba(30, 41, 59, 0.72)",
+            borderColor: "rgba(168, 85, 247, 0.35)",
+            borderRadius: 18,
+            shadow: true,
+            animation: anim("riseIn", 0.26, 0.65, "1", "lift")
+          }),
+          createDefaultElement("heading", 424, 446, {
+            width: 270,
+            height: 46,
+            text: "99.99%",
+            fontSize: 34,
+            color: "#c084fc"
+          }),
+          createDefaultElement("text", 424, 498, {
+            width: 270,
+            height: 54,
+            text: "Active multi-region routing uptime across 42 global corridors.",
+            fontSize: 13.5,
+            color: "#cbd5e1"
+          }),
+          createDefaultElement("shape", 748, 426, {
+            width: 324,
+            height: 148,
+            bgColor: "rgba(30, 41, 59, 0.72)",
+            borderColor: "rgba(52, 211, 153, 0.35)",
+            borderRadius: 18,
+            shadow: true,
+            animation: anim("riseIn", 0.34, 0.65, "1", "lift")
+          }),
+          createDefaultElement("heading", 770, 446, {
+            width: 280,
+            height: 46,
+            text: "140 ms",
+            fontSize: 34,
+            color: "#34d399"
+          }),
+          createDefaultElement("text", 770, 498, {
+            width: 280,
+            height: 54,
+            text: "Average cross-ledger settlement speed with instant FX hedging.",
+            fontSize: 13.5,
+            color: "#cbd5e1"
+          }),
+          createDefaultElement("tabs", 56, 606, {
+            width: 1016,
+            height: 250,
+            bgColor: "#0f172a",
+            color: "#e2e8f0",
+            borderColor: "#334155",
+            accentColor: "#22d3ee",
+            borderRadius: 16,
+            animation: anim("slideUp", 0.32, 0.65)
+          })
+        ],
+        nodeGraph: {
+          nodes: [
+            { id: "n_fx_glass", type: "css_glass_fx", x: 60, y: 70, bypassed: false, params: { tintColor: "#1e293b", alpha: 0.52, blur: 16, borderAlpha: 0.28, radius: 18 } },
+            { id: "n_fx_hover", type: "css_hover", x: 60, y: 310, bypassed: false, params: { scale: 1.03, liftY: -6, duration: 0.25, glow: true, glowColor: "#22d3ee" } },
+            { id: "n_fx_tgt_card", type: "target_tag", x: 390, y: 170, bypassed: false, params: { tagGroup: "shape" } },
+            { id: "n_fx_click", type: "js_on_click", x: 60, y: 540, bypassed: false, params: { preventDefault: true } },
+            { id: "n_fx_burst", type: "js_confetti_burst", x: 340, y: 540, bypassed: false, params: { color: "#22d3ee", count: 14, spread: 80 } },
+            { id: "n_fx_tgt_btn", type: "target_tag", x: 650, y: 540, bypassed: false, params: { tagGroup: "button" } }
+          ],
+          links: [
+            { id: "l_fx_1", fromNode: "n_fx_glass", fromPort: 0, toNode: "n_fx_tgt_card", toPort: 0 },
+            { id: "l_fx_2", fromNode: "n_fx_hover", fromPort: 0, toNode: "n_fx_tgt_card", toPort: 0 },
+            { id: "l_fx_3", fromNode: "n_fx_click", fromPort: 0, toNode: "n_fx_burst", toPort: 0 },
+            { id: "l_fx_4", fromNode: "n_fx_burst", fromPort: 0, toNode: "n_fx_tgt_btn", toPort: 1 }
+          ],
+          panX: 40,
+          panY: 30,
+          zoom: 0.92
+        }
+      },
+      {
+        id: "cyber-synth-launch",
+        badge: "Neon + FX",
+        name: "Cyberpunk Synth & Game Hub",
+        description: "Electric neon showcase with trailer video, audio stem, clipped visuals, and click-to-play FX.",
+        page: {
+          title: "NEON PULSE 2099 — Interactive Experience",
+          width: 1120,
+          height: 860,
+          background: "linear-gradient(150deg, #050816 0%, #1e1b4b 45%, #3b0764 100%)"
+        },
+        elements: [
+          createDefaultElement("heading", 64, 46, {
+            width: 680,
+            height: 88,
+            text: "NEON PULSE // 2099",
+            fontSize: 48,
+            color: "#22d3ee",
+            animation: anim("popRotate", 0.05, 0.7)
+          }),
+          createDefaultElement("text", 64, 140, {
+            width: 560,
+            height: 70,
+            text: "Spatial cyberpunk sound design & playable browser demo. Click the neon trigger or hover gallery frames.",
+            fontSize: 16,
+            color: "#e2e8f0",
+            animation: anim("fadeIn", 0.14, 0.65)
+          }),
+          createDefaultElement("button", 64, 224, {
+            width: 210,
+            height: 48,
+            text: "Play Synth Stem",
+            bgColor: "#f43f5e",
+            color: "#ffffff",
+            borderRadius: 8,
+            animation: anim("pulse", 0.2, 2.0, "infinite", "glow")
+          }),
+          createDefaultElement("audio", 64, 294, {
+            width: 480,
+            height: 110,
+            title: "Track 01 — Overdrive Circuit",
+            artist: "Kuroda Synth Labs",
+            bgColor: "#0f172a",
+            accentColor: "#22d3ee",
+            animation: anim("slideLeft", 0.22, 0.65)
+          }),
+          createDefaultElement("video", 584, 52, {
+            width: 472,
+            height: 310,
+            borderRadius: 16,
+            animation: anim("zoomIn", 0.16, 0.75)
+          }),
+          createDefaultElement("image", 64, 444, {
+            width: 300,
+            height: 220,
+            src: Media.PRESET_IMAGES[4].src,
+            alt: "Cyber Grid Artwork",
+            borderRadius: 18,
+            animation: anim("slideUp", 0.2, 0.65, "1", "tilt")
+          }),
+          createDefaultElement("image", 410, 444, {
+            width: 300,
+            height: 220,
+            src: Media.PRESET_IMAGES[0].src,
+            alt: "Aurora Synth Cover",
+            borderRadius: 18,
+            animation: anim("slideUp", 0.3, 0.65, "1", "tilt")
+          }),
+          createDefaultElement("image", 756, 444, {
+            width: 300,
+            height: 220,
+            src: Media.PRESET_IMAGES[2].src,
+            alt: "Emerald Prism Cover",
+            borderRadius: 18,
+            animation: anim("slideUp", 0.4, 0.65, "1", "tilt")
+          }),
+          createDefaultElement("accordion", 64, 692, {
+            width: 992,
+            height: 140,
+            bgColor: "#0f172a",
+            color: "#f8fafc",
+            borderColor: "#334155",
+            accentColor: "#f43f5e",
+            borderRadius: 12
+          })
+        ]
+      },
+      {
+        id: "editorial-magazine",
+        badge: "Editorial",
+        name: "Editorial Lookbook & Film",
+        description: "Warm magazine layout mixing serif typography, cinema embed, quote callout, and dropdown menu.",
+        page: {
+          title: "ATELIER ISSUE 09 — Sound & Form",
+          width: 1120,
+          height: 860,
+          background: "#fafaf9"
+        },
+        elements: [
+          createDefaultElement("navbar", 48, 24, {
+            width: 1024,
+            height: 60,
+            brandText: "ATELIER // 09",
+            bgColor: "#fafaf9",
+            color: "#1c1917",
+            submenuBg: "#ffffff",
+            submenuText: "#1c1917",
+            accentColor: "#b45309",
+            borderRadius: 4
+          }),
+          createDefaultElement("heading", 56, 114, {
+            width: 640,
+            height: 118,
+            text: "Architecture of Light, Motion & Sound",
+            fontSize: 46,
+            fontFamily: "Georgia, serif",
+            color: "#1c1917",
+            animation: anim("riseIn", 0.08, 0.75)
+          }),
+          createDefaultElement("dropdown", 760, 128, {
+            width: 240,
+            height: 46,
+            label: "Browse Issue Chapters",
+            bgColor: "#ffffff",
+            color: "#1c1917",
+            borderColor: "#d6d3d1"
+          }),
+          createDefaultElement("image", 56, 260, {
+            width: 480,
+            height: 310,
+            src: Media.PRESET_IMAGES[3].src,
+            alt: "Warm Horizon Feature",
+            borderRadius: 6,
+            animation: anim("kenBurns", 0, 8, "infinite", "none")
+          }),
+          createDefaultElement("quote", 572, 260, {
+            width: 492,
+            height: 150,
+            text: "\"Every digital space deserves the tactile calm of print paired with the immediacy of living media.\"",
+            author: "— Issue 09 Curatorial Essay",
+            bgColor: "#fef3c7",
+            color: "#451a03",
+            accentColor: "#d97706",
+            borderRadius: 6,
+            animation: anim("slideRight", 0.16, 0.7)
+          }),
+          createDefaultElement("audio", 572, 434, {
+            width: 492,
+            height: 136,
+            title: "Director Commentary — Part I",
+            artist: "Atelier Audio Journal",
+            bgColor: "#292524",
+            color: "#fafaf9",
+            accentColor: "#f59e0b",
+            borderRadius: 6
+          }),
+          createDefaultElement("divider", 56, 608, {
+            width: 1008,
+            lineColor: "#d6d3d1"
+          }),
+          createDefaultElement("video", 56, 646, {
+            width: 520,
+            height: 186,
+            borderRadius: 6
+          }),
+          createDefaultElement("text", 608, 654, {
+            width: 456,
+            height: 112,
+            text: "Explore the full interactive showcase in Preview mode, or open Node FX to wire frosted cards, scroll triggers, and geometric image masks.",
+            fontSize: 15.5,
+            color: "#44403c"
+          }),
+          createDefaultElement("button", 608, 774, {
+            width: 200,
+            height: 46,
+            text: "Subscribe to Journal",
+            bgColor: "#b45309",
+            color: "#ffffff",
+            borderRadius: 4,
+            animation: anim("fadeIn", 0.25, 0.65, "1", "lift")
           })
         ]
       }

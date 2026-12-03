@@ -156,7 +156,7 @@
       noneBtn.type = "button";
       noneBtn.className = "ctx-swatch";
       noneBtn.title = "Transparent";
-      noneBtn.style.background = "linear-gradient(135deg, #272c3d 45%, #ef4444 48%, #272c3d 52%)";
+      noneBtn.style.background = "linear-gradient(135deg, #242424 45%, #a3a3a3 48%, #242424 52%)";
       noneBtn.addEventListener("click", function () {
         var pre = App.snapshotState();
         onLiveChange("transparent");
@@ -182,7 +182,7 @@
     var picker = document.createElement("input");
     picker.type = "color";
     picker.className = "ctx-color-picker";
-    picker.value = /^#[0-9a-f]{6}$/i.test(currentColor || "") ? currentColor : "#4f46e5";
+    picker.value = /^#[0-9a-f]{6}$/i.test(currentColor || "") ? currentColor : "#262626";
     var preSnap = null;
     picker.addEventListener("pointerdown", function () {
       preSnap = App.snapshotState();
@@ -343,11 +343,11 @@
     fmtBlock.appendChild(fmtRow);
     menu.appendChild(fmtBlock);
 
-    addColorControl(menu, "Text Color", el.color, ["#0f172a", "#334155", "#ffffff", "#4f46e5", "#ec4899", "#10b981"], function (c) {
+    addColorControl(menu, "Text Color", el.color, ["#0d0d0d", "#475569", "#ffffff", "#4f46e5", "#ec4899", "#059669"], function (c) {
       App.updateElementProps(el.id, { color: c }, { inPlace: true });
     });
 
-    addColorControl(menu, "Background", el.bgColor, ["#ffffff", "#f1f5f9", "#fef3c7", "#0f172a", "#4f46e5"], function (c) {
+    addColorControl(menu, "Background", el.bgColor, ["#ffffff", "#f1f5f9", "#fef3c7", "#0f172a", "#4f46e5", "#0d0d0d"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     }, true);
 
@@ -641,11 +641,11 @@
       }
     );
 
-    addColorControl(menu, "Player Background", el.bgColor, ["#111827", "#1e293b", "#312e81", "#ffffff", "#f1f5f9"], function (c) {
+    addColorControl(menu, "Player Background", el.bgColor, ["#121212", "#1e293b", "#312e81", "#ffffff", "#f1f5f9"], function (c) {
       var textCol = c === "#ffffff" || c === "#f1f5f9" ? "#0f172a" : "#f8fafc";
       App.updateElementProps(el.id, { bgColor: c, color: textCol }, { inPlace: true });
     });
-    addColorControl(menu, "Accent Color", el.accentColor, ["#6366f1", "#ec4899", "#10b981", "#f59e0b", "#38bdf8"], function (c) {
+    addColorControl(menu, "Accent Color", el.accentColor, ["#ffffff", "#6366f1", "#ec4899", "#10b981", "#38bdf8"], function (c) {
       App.updateElementProps(el.id, { accentColor: c }, { inPlace: true });
     });
   }
@@ -678,10 +678,10 @@
     addSlider(menu, "Letter Spacing", -1, 8, 0.5, el.letterSpacing || 0, "px", function (v) {
       App.updateElementProps(el.id, { letterSpacing: v }, { inPlace: true });
     });
-    addColorControl(menu, "Button Fill", el.bgColor, ["#4f46e5", "#0f172a", "#ec4899", "#10b981", "#f97316"], function (c) {
+    addColorControl(menu, "Button Fill", el.bgColor, ["#141414", "#4f46e5", "#ec4899", "#10b981", "#06b6d4", "#ffffff"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     });
-    addColorControl(menu, "Label Color", el.color, ["#ffffff", "#0f172a", "#fef08a", "#4f46e5"], function (c) {
+    addColorControl(menu, "Label Color", el.color, ["#ffffff", "#0f172a", "#fef08a", "#22d3ee"], function (c) {
       App.updateElementProps(el.id, { color: c }, { inPlace: true });
     });
   }
@@ -703,10 +703,10 @@
         App.updateElementProps(el.id, { shapeKind: val, borderRadius: r }, { inPlace: true, recordHistory: true });
       }
     );
-    addColorControl(menu, "Fill Color", el.bgColor, ["#eef2ff", "#f1f5f9", "#6366f1", "#ec4899", "#0f172a"], function (c) {
+    addColorControl(menu, "Fill Color", el.bgColor, ["#ffffff", "#eef2ff", "#6366f1", "#ec4899", "#0f172a", "#141414"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     });
-    addColorControl(menu, "Border Color", el.borderColor, ["#cbd5e1", "#6366f1", "#0f172a", "#ec4899"], function (c) {
+    addColorControl(menu, "Border Color", el.borderColor, ["#cbd5e1", "#6366f1", "#22d3ee", "#141414"], function (c) {
       App.updateElementProps(el.id, { borderColor: c }, { inPlace: true });
     }, true);
     addSlider(menu, "Border Width", 0, 12, 1, el.borderWidth || 0, "px", function (v) {
@@ -732,7 +732,7 @@
     addSlider(menu, "Thickness", 1, 12, 1, el.lineThickness || 2, "px", function (v) {
       App.updateElementProps(el.id, { lineThickness: v }, { inPlace: true });
     });
-    addColorControl(menu, "Line Color", el.lineColor, ["#cbd5e1", "#64748b", "#0f172a", "#6366f1", "#ec4899"], function (c) {
+    addColorControl(menu, "Line Color", el.lineColor, ["#e5e5e5", "#a3a3a3", "#737373", "#404040", "#141414"], function (c) {
       App.updateElementProps(el.id, { lineColor: c }, { inPlace: true });
     });
   }
@@ -774,14 +774,14 @@
     addSlider(menu, "Font Size", 12, 24, 1, el.fontSize || 15, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
     });
-    addColorControl(menu, "Bar Background", el.bgColor, ["#0f172a", "#1e293b", "#2563eb", "#ffffff"], function (c) {
+    addColorControl(menu, "Bar Background", el.bgColor, ["#0d0d0d", "#262626", "#525252", "#ffffff"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     });
-    addColorControl(menu, "Text Color", el.color, ["#f8fafc", "#0f172a", "#cbd5e1"], function (c) {
+    addColorControl(menu, "Text Color", el.color, ["#f5f5f5", "#141414", "#c7c7c7"], function (c) {
       App.updateElementProps(el.id, { color: c }, { inPlace: true });
     });
-    addColorControl(menu, "Submenu Fill", el.submenuBg, ["#ffffff", "#f8fafc", "#1e293b", "#0f172a"], function (c) {
-      var txt = c === "#1e293b" || c === "#0f172a" ? "#f8fafc" : "#0f172a";
+    addColorControl(menu, "Submenu Fill", el.submenuBg, ["#ffffff", "#f2f2f2", "#262626", "#0d0d0d"], function (c) {
+      var txt = c === "#262626" || c === "#0d0d0d" ? "#f5f5f5" : "#141414";
       App.updateElementProps(el.id, { submenuBg: c, submenuText: txt }, { inPlace: true });
     });
   }
@@ -806,8 +806,8 @@
     addSlider(menu, "Font Size", 12, 22, 1, el.fontSize || 14, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
     });
-    addColorControl(menu, "Button Background", el.bgColor, ["#ffffff", "#f8fafc", "#0f172a", "#2563eb"], function (c) {
-      var txt = c === "#0f172a" || c === "#2563eb" ? "#ffffff" : "#0f172a";
+    addColorControl(menu, "Button Background", el.bgColor, ["#ffffff", "#ebebeb", "#262626", "#0d0d0d"], function (c) {
+      var txt = c === "#0d0d0d" || c === "#262626" ? "#ffffff" : "#141414";
       App.updateElementProps(el.id, { bgColor: c, color: txt }, { inPlace: true });
     });
   }
@@ -821,11 +821,11 @@
     addSlider(menu, "Font Size", 12, 22, 1, el.fontSize || 14, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
     });
-    addColorControl(menu, "Card Background", el.bgColor, ["#ffffff", "#f8fafc", "#1e293b", "#0f172a"], function (c) {
-      var txt = c === "#1e293b" || c === "#0f172a" ? "#f8fafc" : "#0f172a";
+    addColorControl(menu, "Card Background", el.bgColor, ["#ffffff", "#ebebeb", "#262626", "#0d0d0d"], function (c) {
+      var txt = c === "#262626" || c === "#0d0d0d" ? "#f5f5f5" : "#141414";
       App.updateElementProps(el.id, { bgColor: c, color: txt }, { inPlace: true });
     });
-    addColorControl(menu, "Accent Color", el.accentColor, ["#2563eb", "#4f46e5", "#059669", "#dc2626"], function (c) {
+    addColorControl(menu, "Accent Color", el.accentColor, ["#0d0d0d", "#404040", "#8c8c8c", "#d4d4d4"], function (c) {
       App.updateElementProps(el.id, { accentColor: c }, { inPlace: true });
     });
   }
@@ -1012,7 +1012,7 @@
       addSlider(menu, "Outer Border", 0, 10, 1, el.borderWidth || 0, "px", function (v) {
         App.updateElementProps(el.id, { borderWidth: v }, { inPlace: true });
       });
-      addColorControl(menu, "Border Color", el.borderColor || "#cbd5e1", ["#cbd5e1", "#0f172a", "#4f46e5", "#ec4899", "#10b981"], function (c) {
+      addColorControl(menu, "Border Color", el.borderColor || "#cccccc", ["#cccccc", "#737373", "#383838", "#141414", "#ffffff"], function (c) {
         App.updateElementProps(el.id, { borderColor: c }, { inPlace: true });
       });
     }

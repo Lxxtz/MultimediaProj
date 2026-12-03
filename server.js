@@ -84,7 +84,7 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(targetPath).toLowerCase();
     res.writeHead(200, {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600"
+      "Cache-Control": "no-store, no-cache, must-revalidate"
     });
     fs.createReadStream(targetPath).pipe(res);
   });

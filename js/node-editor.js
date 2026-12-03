@@ -75,6 +75,20 @@
     var query = String(queryText || "").trim().toLowerCase();
     dom.paletteList.innerHTML = "";
 
+    var matchedRecipes = 0;
+    if (dom.view) {
+      dom.view.querySelectorAll("[data-node-recipe]").forEach(function (btn) {
+        var text = (btn.textContent || "").toLowerCase();
+        var key = (btn.dataset.nodeRecipe || "").toLowerCase();
+        var hit = !query || text.indexOf(query) !== -1 || key.indexOf(query) !== -1;
+        btn.classList.toggle("hidden", !hit);
+        if (hit) matchedRecipes += 1;
+      });
+      var recBox = dom.view.querySelector(".ne-recipes-box");
+      if (recBox) recBox.classList.toggle("hidden", matchedRecipes === 0);
+    }
+
+    var totalMatchedNodes = 0;
     var categories = ["target", "css", "trigger", "action"];
     categories.forEach(function (cat) {
       var meta = Compiler.CATEGORY_META[cat];
@@ -86,11 +100,13 @@
           return (
             def.title.toLowerCase().indexOf(query) !== -1 ||
             def.desc.toLowerCase().indexOf(query) !== -1 ||
-            def.type.toLowerCase().indexOf(query) !== -1
+            def.type.toLowerCase().indexOf(query) !== -1 ||
+            meta.label.toLowerCase().indexOf(query) !== -1
           );
         });
 
       if (!defs.length) return;
+      totalMatchedNodes += defs.length;
 
       var sec = document.createElement("div");
       sec.className = "ne-cat-section";
@@ -101,6 +117,9 @@
         '<span class="ne-cat-dot" style="background:' + meta.color + ';"></span>' +
         '<span>' + Media.escapeHtml(meta.label) + "</span>";
       sec.appendChild(title);
+
+      var itemsGrid = document.createElement("div");
+      itemsGrid.className = "ne-palette-items";
 
       defs.forEach(function (def) {
         var btn = document.createElement("button");
@@ -125,11 +144,19 @@
             e.dataTransfer.effectAllowed = "copy";
           }
         });
-        sec.appendChild(btn);
+        itemsGrid.appendChild(btn);
       });
 
+      sec.appendChild(itemsGrid);
       dom.paletteList.appendChild(sec);
     });
+
+    if (totalMatchedNodes === 0 && matchedRecipes === 0) {
+      var emptyMsg = document.createElement("div");
+      emptyMsg.className = "ne-search-empty";
+      emptyMsg.textContent = "No nodes or recipes match \"" + queryText + "\"";
+      dom.paletteList.appendChild(emptyMsg);
+    }
   }
 
   function createNodeObject(type, x, y, paramOverrides) {
@@ -179,16 +206,44 @@
     var node = createNodeObject(type, x, y, paramOverrides);
     if (!node) return null;
     var g = getGraph();
-    var hadAnyTarget = g.nodes.some(function (n) { return n.type === "target_element" || n.type === "target_tag"; });
     g.nodes.push(node);
 
-    // If adding the very first CSS Effect node on a non-empty webpage, auto-wire to a Target so Live Preview shows results immediately!
+    // Smart auto-wire so adding any CSS FX, Action, or Trigger gives instant feedback
     var def = Compiler.NODE_DEFINITIONS[type];
-    if (!hadAnyTarget && def && def.category === "css" && app && app.getState().elements.length > 0) {
+    var hasElems = app && app.getState().elements.length > 0;
+    if (def && def.category === "css" && hasElems) {
       var tgt = findOrCreateDefaultTarget(node);
       if (tgt) {
         g.links.push({ id: generateId("lnk"), fromNode: node.id, fromPort: 0, toNode: tgt.id, toPort: 0 });
-        app.showToast("Auto-wired CSS FX to Target — live preview updated!");
+        app.showToast("Auto-wired " + def.title + " → Target");
+      }
+    } else if (def && def.category === "action" && hasElems) {
+      var existingTrigger = null;
+      for (var ti = g.nodes.length - 1; ti >= 0; ti--) {
+        var tDef = Compiler.NODE_DEFINITIONS[g.nodes[ti].type];
+        if (tDef && tDef.category === "trigger") {
+          existingTrigger = g.nodes[ti];
+          break;
+        }
+      }
+      if (!existingTrigger) {
+        existingTrigger = createNodeObject("js_on_click", node.x - 275, node.y, { preventDefault: true });
+        g.nodes.push(existingTrigger);
+      }
+      g.links.push({ id: generateId("lnk"), fromNode: existingTrigger.id, fromPort: 0, toNode: node.id, toPort: 0 });
+      var actTgt = findOrCreateDefaultTarget(node);
+      if (actTgt) {
+        g.links.push({ id: generateId("lnk"), fromNode: node.id, fromPort: 0, toNode: actTgt.id, toPort: 1 });
+      }
+      app.showToast("Auto-wired " + def.title + " with Trigger → Target");
+    } else if (def && def.category === "trigger") {
+      var unwiredAct = g.nodes.find(function (n) {
+        var nd = Compiler.NODE_DEFINITIONS[n.type];
+        return nd && nd.category === "action" && !g.links.some(function (l) { return l.toNode === n.id; });
+      });
+      if (unwiredAct) {
+        g.links.push({ id: generateId("lnk"), fromNode: node.id, fromPort: 0, toNode: unwiredAct.id, toPort: 0 });
+        app.showToast("Auto-wired Trigger → " + Compiler.NODE_DEFINITIONS[unwiredAct.type].title);
       }
     }
 
@@ -228,8 +283,47 @@
       });
     }
 
-    if (recipeKey === "elevated_cards") {
-      var surf = createNodeObject("css_surface", 60, baseY, { bgColor: "#ffffff", elevation: "medium", radius: 14 });
+    if (recipeKey === "glass_cards") {
+      var glassFx = createNodeObject("css_glass_fx", 60, baseY, { tintColor: "#ffffff", alpha: 0.16, blur: 16, borderAlpha: 0.3, radius: 18 });
+      var glassHover = createNodeObject("css_hover", 60, baseY + 280, { liftY: -6, scale: 1.03, glow: true, glowColor: "#38bdf8" });
+      var glassTgt = createNodeObject("target_tag", 410, baseY + 130, { tagGroup: "shape" });
+      g.nodes.push(glassFx, glassHover, glassTgt);
+      linkNodes(glassFx, 0, glassTgt, 0);
+      linkNodes(glassHover, 0, glassTgt, 0);
+      app.showToast("Added Frosted Glass Cards recipe");
+    } else if (recipeKey === "neon_cta") {
+      var btnGrad = createNodeObject("css_gradient", 40, baseY, { color1: "#6366f1", color2: "#ec4899", angle: 120, applyTo: "background" });
+      var btnClick = createNodeObject("js_on_click", 40, baseY + 240, { preventDefault: true });
+      var btnBurst = createNodeObject("js_confetti_burst", 330, baseY + 240, { color: "#38bdf8", count: 16, spread: 90 });
+      var ctaTgt = firstBtn
+        ? createNodeObject("target_element", 650, baseY + 110, { elementId: firstBtn.id })
+        : createNodeObject("target_tag", 650, baseY + 110, { tagGroup: "button" });
+      g.nodes.push(btnGrad, btnClick, btnBurst, ctaTgt);
+      linkNodes(btnGrad, 0, ctaTgt, 0);
+      linkNodes(btnClick, 0, btnBurst, 0);
+      linkNodes(btnBurst, 0, ctaTgt, 1);
+      app.showToast("Added Gradient + Sparkle CTA recipe");
+    } else if (recipeKey === "scroll_reveal") {
+      var scrollTrig = createNodeObject("js_on_scroll_view", 40, baseY, { once: true });
+      var burstAct = createNodeObject("js_animate_burst", 330, baseY, { effect: "bounce", duration: 600 });
+      var counterAct = createNodeObject("js_counter_anim", 330, baseY + 200, { targetVal: 250, prefix: "$", suffix: "M", duration: 1000 });
+      var revTgt = createNodeObject("target_tag", 660, baseY + 90, { tagGroup: "heading" });
+      g.nodes.push(scrollTrig, burstAct, counterAct, revTgt);
+      linkNodes(scrollTrig, 0, burstAct, 0);
+      linkNodes(scrollTrig, 0, counterAct, 0);
+      linkNodes(burstAct, 0, revTgt, 1);
+      linkNodes(counterAct, 0, revTgt, 1);
+      app.showToast("Added Scroll Reveal + Counter recipe");
+    } else if (recipeKey === "clip_gallery") {
+      var mask = createNodeObject("css_clip_mask", 60, baseY, { shape: "hexagon" });
+      var clipHover = createNodeObject("css_hover", 60, baseY + 180, { scale: 1.05, liftY: -4, glow: true, glowColor: "#6366f1" });
+      var clipTgt = createNodeObject("target_tag", 410, baseY + 80, { tagGroup: "image" });
+      g.nodes.push(mask, clipHover, clipTgt);
+      linkNodes(mask, 0, clipTgt, 0);
+      linkNodes(clipHover, 0, clipTgt, 0);
+      app.showToast("Added Geometric Masked Photos recipe");
+    } else if (recipeKey === "elevated_cards") {
+      var surf = createNodeObject("css_surface", 60, baseY, { bgColor: "#ffffff", elevation: "medium", radius: 6 });
       var hover = createNodeObject("css_hover", 60, baseY + 250, { liftY: -6, scale: 1.03, glow: false });
       var target = createNodeObject("target_tag", 410, baseY + 110, { tagGroup: "shape" });
       g.nodes.push(surf, hover, target);
@@ -237,7 +331,7 @@
       linkNodes(hover, 0, target, 0);
       app.showToast("Added Elevated Cards + Hover recipe");
     } else if (recipeKey === "navbar_fx") {
-      var navSurf = createNodeObject("css_surface", 40, baseY, { bgColor: "#1e293b", elevation: "medium", borderColor: "#334155", radius: 10, overrideText: true, textColor: "#f8fafc" });
+      var navSurf = createNodeObject("css_surface", 40, baseY, { bgColor: "#141414", elevation: "medium", borderColor: "#333333", radius: 4, overrideText: true, textColor: "#f5f5f5" });
       var navClick = createNodeObject("js_on_click", 40, baseY + 280, { preventDefault: false });
       var navSub = createNodeObject("js_toggle_submenu", 320, baseY + 280, { mode: "toggle" });
       var navTgt = firstNav
@@ -249,7 +343,7 @@
       linkNodes(navSub, 0, navTgt, 1);
       app.showToast("Added Navbar Submenu + Surface recipe");
     } else if (recipeKey === "hero_motion") {
-      var heroGrad = createNodeObject("css_gradient", 40, baseY, { color1: "#4f46e5", color2: "#ec4899", angle: 120, applyTo: "text" });
+      var heroGrad = createNodeObject("css_gradient", 40, baseY, { color1: "#141414", color2: "#737373", angle: 120, applyTo: "text" });
       var heroAnim = createNodeObject("css_keyframe_anim", 40, baseY + 220, { preset: "slideUp", duration: 0.9, infinite: false });
       var heroTgt = createNodeObject("target_tag", 390, baseY + 100, { tagGroup: "heading" });
       g.nodes.push(heroGrad, heroAnim, heroTgt);
@@ -259,8 +353,8 @@
     } else if (recipeKey === "theme_toggle") {
       var clickTrig = createNodeObject("js_on_click", 40, baseY, { preventDefault: true });
       var flipAct = createNodeObject("js_toggle_theme", 320, baseY, {
-        darkBg: "#0f172a",
-        darkText: "#f8fafc",
+        darkBg: "#141414",
+        darkText: "#f5f5f5",
         affectId: elems.find(function (e) { return e.type === "shape"; }) ? elems.find(function (e) { return e.type === "shape"; }).id : ""
       });
       var themeTgt = firstBtn
@@ -278,7 +372,7 @@
       });
       var toast = createNodeObject("js_toast", 320, baseY + 185, {
         message: "Toggled media playback!",
-        accent: "#2563eb"
+        accent: "#262626"
       });
       var tgt = firstBtn
         ? createNodeObject("target_element", 640, baseY + 60, { elementId: firstBtn.id })
@@ -290,9 +384,9 @@
       linkNodes(toast, 0, tgt, 1);
       app.showToast("Added Button Plays Media + Toast recipe");
     } else if (recipeKey === "image_frame") {
-      var frame = createNodeObject("css_border", 60, baseY, { width: 2, color: "#cbd5e1", radius: 14 });
-      var shadow = createNodeObject("css_glow", 60, baseY + 210, { color: "#0f172a", spread: 24, intensity: 0.2 });
-      var hoverImg = createNodeObject("css_hover", 60, baseY + 410, { scale: 1.03, glow: true, glowColor: "#2563eb" });
+      var frame = createNodeObject("css_border", 60, baseY, { width: 2, color: "#cccccc", radius: 6 });
+      var shadow = createNodeObject("css_glow", 60, baseY + 210, { color: "#0a0a0a", spread: 24, intensity: 0.25 });
+      var hoverImg = createNodeObject("css_hover", 60, baseY + 410, { scale: 1.03, glow: true, glowColor: "#525252" });
       var imgTarget = createNodeObject("target_tag", 410, baseY + 140, { tagGroup: "image" });
       g.nodes.push(frame, shadow, hoverImg, imgTarget);
       linkNodes(frame, 0, imgTarget, 0);
@@ -420,7 +514,7 @@
       cwrap.className = "ne-color-wrap";
       var cinput = document.createElement("input");
       cinput.type = "color";
-      cinput.value = /^#[0-9a-f]{6}$/i.test(val || "") ? val : "#6366f1";
+      cinput.value = /^#[0-9a-f]{6}$/i.test(val || "") ? val : "#525252";
       var chex = document.createElement("span");
       chex.className = "ne-widget-val";
       chex.textContent = cinput.value;
@@ -586,7 +680,7 @@
     var inputsCol = document.createElement("div");
     inputsCol.className = "ne-ports-col inputs";
     (def.inputs || []).forEach(function (inp, idx) {
-      var col = Compiler.SOCKET_COLORS[inp.type] || "#94a3b8";
+      var col = Compiler.SOCKET_COLORS[inp.type] || "#a3a3a3";
       var row = document.createElement("div");
       row.className = "ne-port-row input";
       row.innerHTML =
@@ -598,7 +692,7 @@
     var outputsCol = document.createElement("div");
     outputsCol.className = "ne-ports-col outputs";
     (def.outputs || []).forEach(function (outp, idx) {
-      var col = Compiler.SOCKET_COLORS[outp.type] || "#94a3b8";
+      var col = Compiler.SOCKET_COLORS[outp.type] || "#a3a3a3";
       var row = document.createElement("div");
       row.className = "ne-port-row output";
       row.innerHTML =
@@ -813,7 +907,7 @@
 
       var def = Compiler.NODE_DEFINITIONS[fromNode.type];
       var portDef = def && def.outputs && def.outputs[lnk.fromPort];
-      var color = Compiler.SOCKET_COLORS[(portDef && portDef.type) || "style"] || "#d4d4d8";
+      var color = Compiler.SOCKET_COLORS[(portDef && portDef.type) || "style"] || "#d4d4d4";
       var d = makeBezierPath(p1.x, p1.y, p2.x, p2.y);
 
       var group = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -845,7 +939,7 @@
     if (tempWire) {
       var tPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
       tPath.setAttribute("d", makeBezierPath(tempWire.x1, tempWire.y1, tempWire.x2, tempWire.y2));
-      tPath.setAttribute("stroke", Compiler.SOCKET_COLORS[tempWire.socketType] || "#94a3b8");
+      tPath.setAttribute("stroke", Compiler.SOCKET_COLORS[tempWire.socketType] || "#a3a3a3");
       tPath.setAttribute("class", "ne-wire-preview");
       dom.wiresSvg.appendChild(tPath);
     }
@@ -1137,6 +1231,7 @@
     initialized = true;
 
     dom.view = document.getElementById("node-editor-view");
+    dom.nodeSidebar = document.getElementById("node-sidebar");
     dom.paletteSearch = document.getElementById("node-search");
     dom.paletteList = document.getElementById("node-palette-list");
     dom.stage = document.getElementById("node-graph-stage");
@@ -1162,7 +1257,12 @@
 
     renderPalette("");
 
+    if (dom.nodeSidebar) {
+      dom.nodeSidebar.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      dom.nodeSidebar.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
+    }
     if (dom.paletteSearch) {
+      dom.paletteSearch.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
       dom.paletteSearch.addEventListener("input", function () {
         renderPalette(dom.paletteSearch.value);
       });
@@ -1177,8 +1277,44 @@
     var btnZoomIn = document.getElementById("node-zoom-in");
     var btnZoomOut = document.getElementById("node-zoom-out");
     var btnFit = document.getElementById("node-zoom-fit");
+    var btnAutoLayout = document.getElementById("node-auto-layout");
     var btnClear = document.getElementById("node-clear-graph");
     var btnApplyPreview = document.getElementById("node-apply-preview");
+
+    if (btnAutoLayout) btnAutoLayout.addEventListener("click", function () {
+      var g = getGraph();
+      if (!g.nodes.length) return;
+      var app = getApp();
+      var pre = app ? app.snapshotState() : null;
+      var cols = { trigger: [], middle: [], target: [] };
+      g.nodes.forEach(function (n) {
+        var def = Compiler.NODE_DEFINITIONS[n.type];
+        var cat = def ? def.category : "css";
+        if (cat === "trigger") cols.trigger.push(n);
+        else if (cat === "target") cols.target.push(n);
+        else cols.middle.push(n);
+      });
+      var hasTrig = cols.trigger.length > 0;
+      var xCol = {
+        trigger: 50,
+        middle: hasTrig ? 340 : 60,
+        target: hasTrig ? 650 : 380
+      };
+      ["trigger", "middle", "target"].forEach(function (key) {
+        var curY = 56;
+        cols[key].forEach(function (n) {
+          n.x = xCol[key];
+          n.y = curY;
+          var def = Compiler.NODE_DEFINITIONS[n.type];
+          var estH = 100 + ((def && def.widgets) ? def.widgets.length * 44 : 0);
+          curY += Math.max(150, estH) + 26;
+        });
+      });
+      fitGraphToView();
+      renderGraph();
+      notifyGraphChanged(true, pre);
+      if (app) app.showToast("Auto-arranged node columns");
+    });
 
     if (btnZoomIn) btnZoomIn.addEventListener("click", function () {
       var g = getGraph();
@@ -1281,8 +1417,11 @@
       addNodeAt(nodeType, gx, gy);
     });
 
-    // Socket wiring & background panning
+    // Socket wiring & background panning (ignore clicks inside floating HUD, round + trigger, or showcase popover)
     dom.stage.addEventListener("pointerdown", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#node-sidebar, .node-sidebar, .round-add-trigger, .ne-top-hud, .ne-guide-bar, .ne-status-badge")) {
+        return;
+      }
       closeGraphMenu();
 
       var sock = e.target.closest(".ne-socket");
@@ -1430,6 +1569,9 @@
     });
 
     dom.stage.addEventListener("wheel", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#node-sidebar, .node-sidebar, .round-add-trigger, .ne-top-hud")) {
+        return;
+      }
       e.preventDefault();
       var g = getGraph();
       var sr = dom.stage.getBoundingClientRect();
@@ -1447,6 +1589,9 @@
     }, { passive: false });
 
     dom.stage.addEventListener("contextmenu", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#node-sidebar, .node-sidebar, .round-add-trigger, .ne-top-hud, .ne-guide-bar, .ne-status-badge")) {
+        return;
+      }
       e.preventDefault();
       if (e.target.closest(".ne-node-card") || e.target.closest(".ne-wire-hit")) return;
       var g = getGraph();

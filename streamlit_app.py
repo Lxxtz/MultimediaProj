@@ -19,7 +19,7 @@ def build_bundled_html(_cache_key: tuple) -> str:
     html = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
 
     def inline_stylesheet(match: re.Match) -> str:
-        rel_path = match.group(1)
+        rel_path = match.group(1).split("?", 1)[0]
         css_path = (ROOT_DIR / rel_path).resolve()
         if css_path.is_file():
             css = css_path.read_text(encoding="utf-8")
@@ -27,7 +27,7 @@ def build_bundled_html(_cache_key: tuple) -> str:
         return match.group(0)
 
     def inline_script(match: re.Match) -> str:
-        rel_path = match.group(1)
+        rel_path = match.group(1).split("?", 1)[0]
         js_path = (ROOT_DIR / rel_path).resolve()
         if js_path.is_file():
             js = re.sub(r"</script", r"<\/script", js_path.read_text(encoding="utf-8"), flags=re.IGNORECASE)
@@ -50,7 +50,7 @@ def build_bundled_html(_cache_key: tuple) -> str:
 def main() -> None:
     st.set_page_config(
         page_title="PageCraft — Visual Webpage Builder",
-        page_icon="🎨",
+        page_icon="■",
         layout="wide",
         initial_sidebar_state="collapsed",
     )
@@ -60,6 +60,10 @@ def main() -> None:
         <style>
           #MainMenu, footer, header[data-testid="stHeader"], div[data-testid="stToolbar"] {
             display: none !important;
+          }
+          html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+            background: #050505 !important;
+            overflow: hidden !important;
           }
           [data-testid="stAppViewContainer"],
           [data-testid="stMain"],
@@ -77,8 +81,9 @@ def main() -> None:
             display: block !important;
             width: 100% !important;
             height: 100vh !important;
-            min-height: 680px !important;
+            min-height: 600px !important;
             border: 0 !important;
+            background: #050505 !important;
           }
         </style>
         """,

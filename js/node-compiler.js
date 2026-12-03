@@ -2,16 +2,16 @@
   "use strict";
 
   var SOCKET_COLORS = {
-    style: "#e4e4e7",
-    flow: "#a1a1aa",
-    action: "#d4d4d8"
+    style: "#ebebeb",
+    flow: "#a3a3a3",
+    action: "#d4d4d4"
   };
 
   var CATEGORY_META = {
-    target: { label: "Targets", color: "#f4f4f5", bg: "rgba(255, 255, 255, 0.1)" },
-    css: { label: "CSS Effects", color: "#d4d4d8", bg: "rgba(255, 255, 255, 0.08)" },
-    trigger: { label: "JS Triggers", color: "#a1a1aa", bg: "rgba(255, 255, 255, 0.06)" },
-    action: { label: "JS Actions", color: "#e4e4e7", bg: "rgba(255, 255, 255, 0.07)" }
+    target: { label: "Targets", color: "#ffffff", bg: "rgba(255, 255, 255, 0.1)" },
+    css: { label: "CSS Effects", color: "#d4d4d4", bg: "rgba(255, 255, 255, 0.08)" },
+    trigger: { label: "JS Triggers", color: "#9e9e9e", bg: "rgba(255, 255, 255, 0.06)" },
+    action: { label: "JS Actions", color: "#e5e5e5", bg: "rgba(255, 255, 255, 0.07)" }
   };
 
   var TAG_TARGET_OPTIONS = [
@@ -70,7 +70,7 @@
       desc: "Clean solid background fill, subtle shadow depth, text color, and crisp radius.",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { bgColor: "#ffffff", elevation: "medium", borderColor: "#e2e8f0", radius: 12, overrideText: false, textColor: "#0f172a" },
+      defaults: { bgColor: "#ffffff", elevation: "medium", borderColor: "#dcdcdc", radius: 4, overrideText: false, textColor: "#141414" },
       widgets: [
         { key: "bgColor", label: "Surface Color", kind: "color" },
         {
@@ -131,7 +131,7 @@
       desc: "Clean outer shadow or focused accent ring around elements.",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { color: "#2563eb", spread: 20, intensity: 0.45, inset: false },
+      defaults: { color: "#525252", spread: 20, intensity: 0.45, inset: false },
       widgets: [
         { key: "color", label: "Accent Color", kind: "color" },
         { key: "spread", label: "Spread", kind: "range", min: 4, max: 56, step: 2, unit: "px" },
@@ -146,7 +146,7 @@
       desc: "Rich linear gradient on backgrounds or text.",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { color1: "#6366f1", color2: "#ec4899", angle: 135, applyTo: "background" },
+      defaults: { color1: "#262626", color2: "#8c8c8c", angle: 135, applyTo: "background" },
       widgets: [
         { key: "color1", label: "Start", kind: "color" },
         { key: "color2", label: "End", kind: "color" },
@@ -169,7 +169,7 @@
       desc: "Custom stroke width, line style, color, and corner radius.",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { width: 2, style: "solid", color: "#818cf8", radius: 18 },
+      defaults: { width: 2, style: "solid", color: "#737373", radius: 6 },
       widgets: [
         { key: "width", label: "Width", kind: "range", min: 0, max: 14, step: 1, unit: "px" },
         {
@@ -225,7 +225,7 @@
       desc: "Smooth CSS transition on mouse hover (scale, lift, glow).",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { scale: 1.05, liftY: -6, duration: 0.25, glow: true, glowColor: "#6366f1" },
+      defaults: { scale: 1.05, liftY: -6, duration: 0.25, glow: true, glowColor: "#525252" },
       widgets: [
         { key: "scale", label: "Hover Scale", kind: "range", min: 0.9, max: 1.25, step: 0.01, unit: "×" },
         { key: "liftY", label: "Lift Y", kind: "range", min: -24, max: 12, step: 1, unit: "px" },
@@ -277,7 +277,7 @@
       desc: "Adds a crisp editorial accent border bar on left, top, or bottom edge.",
       inputs: [],
       outputs: [{ name: "CSS Style", type: "style" }],
-      defaults: { side: "left", thickness: 5, color: "#4f46e5", radius: 12 },
+      defaults: { side: "left", thickness: 5, color: "#262626", radius: 4 },
       widgets: [
         {
           key: "side",
@@ -321,6 +321,83 @@
         },
         { key: "duration", label: "Duration", kind: "range", min: 0.3, max: 4.0, step: 0.1, unit: "s" },
         { key: "infinite", label: "Loop Continuously", kind: "toggle" }
+      ]
+    },
+    css_glass_fx: {
+      type: "css_glass_fx",
+      title: "Frosted Glass Surface",
+      category: "css",
+      desc: "Translucent backdrop blur, glass tint, and specular border edge.",
+      inputs: [],
+      outputs: [{ name: "CSS Style", type: "style" }],
+      defaults: { tintColor: "#ffffff", alpha: 0.18, blur: 16, borderAlpha: 0.28, radius: 16 },
+      widgets: [
+        { key: "tintColor", label: "Glass Tint", kind: "color" },
+        { key: "alpha", label: "Tint Opacity", kind: "range", min: 0.05, max: 0.75, step: 0.03, unit: "" },
+        { key: "blur", label: "Blur Radius", kind: "range", min: 2, max: 36, step: 2, unit: "px" },
+        { key: "borderAlpha", label: "Edge Light", kind: "range", min: 0.05, max: 0.75, step: 0.05, unit: "" },
+        { key: "radius", label: "Radius", kind: "range", min: 0, max: 36, step: 2, unit: "px" }
+      ]
+    },
+    css_clip_mask: {
+      type: "css_clip_mask",
+      title: "Shape Mask & Crop",
+      category: "css",
+      desc: "Clip images, videos, or cards into geometric silhouettes.",
+      inputs: [],
+      outputs: [{ name: "CSS Style", type: "style" }],
+      defaults: { shape: "hexagon" },
+      widgets: [
+        {
+          key: "shape",
+          label: "Mask Shape",
+          kind: "select",
+          options: [
+            { value: "circle", label: "Circle" },
+            { value: "hexagon", label: "Hexagon" },
+            { value: "diamond", label: "Diamond" },
+            { value: "arch", label: "Editorial Arch" },
+            { value: "slant", label: "Dynamic Slant" },
+            { value: "chevron", label: "Chevron Badge" }
+          ]
+        }
+      ]
+    },
+    css_text_fx: {
+      type: "css_text_fx",
+      title: "Text Glow & Outline",
+      category: "css",
+      desc: "Add neon or soft text glow and editorial stroke outline.",
+      inputs: [],
+      outputs: [{ name: "CSS Style", type: "style" }],
+      defaults: { glowColor: "#38bdf8", glowSize: 16, strokeWidth: 0, strokeColor: "#ffffff" },
+      widgets: [
+        { key: "glowColor", label: "Glow Color", kind: "color" },
+        { key: "glowSize", label: "Glow Spread", kind: "range", min: 0, max: 36, step: 2, unit: "px" },
+        { key: "strokeWidth", label: "Text Outline", kind: "range", min: 0, max: 3, step: 0.5, unit: "px" },
+        { key: "strokeColor", label: "Outline Color", kind: "color" }
+      ]
+    },
+    css_responsive_hide: {
+      type: "css_responsive_hide",
+      title: "Device Visibility",
+      category: "css",
+      desc: "Show or hide elements cleanly on Mobile, Tablet, or Desktop.",
+      inputs: [],
+      outputs: [{ name: "CSS Style", type: "style" }],
+      defaults: { rule: "always" },
+      widgets: [
+        {
+          key: "rule",
+          label: "Show Rule",
+          kind: "select",
+          options: [
+            { value: "always", label: "Always Visible" },
+            { value: "hideMobile", label: "Hide on Mobile (≤480px)" },
+            { value: "hideDesktop", label: "Hide on Desktop (>900px)" },
+            { value: "mobileOnly", label: "Mobile Only (≤480px)" }
+          ]
+        }
       ]
     },
 
@@ -379,6 +456,18 @@
       defaults: { seconds: 3 },
       widgets: [
         { key: "seconds", label: "Every", kind: "range", min: 1, max: 30, step: 1, unit: "s" }
+      ]
+    },
+    js_on_scroll_view: {
+      type: "js_on_scroll_view",
+      title: "On Scroll Into View",
+      category: "trigger",
+      desc: "Fires automatically when the element scrolls onto screen.",
+      inputs: [],
+      outputs: [{ name: "Event Flow", type: "flow" }],
+      defaults: { once: true },
+      widgets: [
+        { key: "once", label: "Fire Only Once", kind: "toggle" }
       ]
     },
 
@@ -472,7 +561,7 @@
         { name: "JS Behavior", type: "action" },
         { name: "Next Flow", type: "flow" }
       ],
-      defaults: { message: "Action triggered!", accent: "#4f46e5" },
+      defaults: { message: "Action triggered!", accent: "#1f1f1f" },
       widgets: [
         { key: "message", label: "Message", kind: "text" },
         { key: "accent", label: "Accent", kind: "color" }
@@ -505,7 +594,7 @@
         { name: "JS Behavior", type: "action" },
         { name: "Next Flow", type: "flow" }
       ],
-      defaults: { color: "#ec4899", scale: 1.05, affectId: "" },
+      defaults: { color: "#737373", scale: 1.05, affectId: "" },
       widgets: [
         { key: "color", label: "Ring Color", kind: "color" },
         { key: "scale", label: "Scale", kind: "range", min: 1.0, max: 1.2, step: 0.02, unit: "×" },
@@ -588,7 +677,7 @@
         { name: "JS Behavior", type: "action" },
         { name: "Next Flow", type: "flow" }
       ],
-      defaults: { darkBg: "#0f172a", darkText: "#f8fafc", affectId: "" },
+      defaults: { darkBg: "#141414", darkText: "#f5f5f5", affectId: "" },
       widgets: [
         { key: "darkBg", label: "Dark Fill", kind: "color" },
         { key: "darkText", label: "Dark Text", kind: "color" },
@@ -608,6 +697,57 @@
       defaults: { affectId: "" },
       widgets: [
         { key: "affectId", label: "Affect Element", kind: "elementPicker", allowSelf: true }
+      ]
+    },
+    js_scroll_to_el: {
+      type: "js_scroll_to_el",
+      title: "Scroll To Element",
+      category: "action",
+      desc: "Smooth-scrolls the page cleanly to a chosen section or element.",
+      inputs: [{ name: "Trigger", type: "flow", multi: true }],
+      outputs: [
+        { name: "JS Behavior", type: "action" },
+        { name: "Next Flow", type: "flow" }
+      ],
+      defaults: { affectId: "" },
+      widgets: [
+        { key: "affectId", label: "Scroll Target", kind: "elementPicker", allowSelf: true }
+      ]
+    },
+    js_counter_anim: {
+      type: "js_counter_anim",
+      title: "Number Count-Up",
+      category: "action",
+      desc: "Counts numbers smoothly up from 0 to a target metric value.",
+      inputs: [{ name: "Trigger", type: "flow", multi: true }],
+      outputs: [
+        { name: "JS Behavior", type: "action" },
+        { name: "Next Flow", type: "flow" }
+      ],
+      defaults: { targetVal: 482, prefix: "$", suffix: "M", duration: 900, affectId: "" },
+      widgets: [
+        { key: "targetVal", label: "End Value", kind: "range", min: 10, max: 2000, step: 10, unit: "" },
+        { key: "prefix", label: "Prefix", kind: "text" },
+        { key: "suffix", label: "Suffix", kind: "text" },
+        { key: "duration", label: "Duration", kind: "range", min: 300, max: 2500, step: 100, unit: "ms" },
+        { key: "affectId", label: "Affect Text", kind: "elementPicker", allowSelf: true, filterTypes: ["heading", "text"] }
+      ]
+    },
+    js_confetti_burst: {
+      type: "js_confetti_burst",
+      title: "Sparkle Ripple Burst",
+      category: "action",
+      desc: "Emits glowing particle sparkles around the triggered element.",
+      inputs: [{ name: "Trigger", type: "flow", multi: true }],
+      outputs: [
+        { name: "JS Behavior", type: "action" },
+        { name: "Next Flow", type: "flow" }
+      ],
+      defaults: { color: "#38bdf8", count: 14, spread: 80 },
+      widgets: [
+        { key: "color", label: "Sparkle Color", kind: "color" },
+        { key: "count", label: "Particles", kind: "range", min: 6, max: 28, step: 2, unit: "" },
+        { key: "spread", label: "Radius", kind: "range", min: 30, max: 140, step: 10, unit: "px" }
       ]
     }
   };
@@ -670,15 +810,58 @@
     var innerCls = isExport ? ".pc-anim-target" : ".element-inner";
     var rules = [];
 
-    if (styleNode.type === "css_surface" || styleNode.type === "css_glass") {
+    if (styleNode.type === "css_glass_fx") {
+      var gBlur = p.blur != null ? p.blur : 16;
+      var gTint = hexToRgba(p.tintColor || "#ffffff", p.alpha != null ? p.alpha : 0.18);
+      var gEdge = hexToRgba("#ffffff", p.borderAlpha != null ? p.borderAlpha : 0.28);
+      var gRad = p.radius != null ? p.radius : 16;
+      rules.push(baseSel + " { border-radius: " + gRad + "px !important; box-shadow: 0 18px 42px rgba(0,0,0,0.28) !important; }");
+      rules.push(
+        baseSel + " " + innerCls + " { " +
+        "background: " + gTint + " !important; " +
+        "backdrop-filter: blur(" + gBlur + "px) !important; " +
+        "-webkit-backdrop-filter: blur(" + gBlur + "px) !important; " +
+        "border: 1px solid " + gEdge + " !important; " +
+        "border-radius: " + gRad + "px !important; }"
+      );
+    } else if (styleNode.type === "css_clip_mask") {
+      var maskMap = {
+        circle: "circle(48% at 50% 50%)",
+        hexagon: "polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%)",
+        diamond: "polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%)",
+        arch: "inset(0 round 50% 50% 10px 10px)",
+        slant: "polygon(0 8%, 100% 0, 100% 92%, 0 100%)",
+        chevron: "polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%, 10% 50%)"
+      };
+      var clipVal = maskMap[p.shape || "hexagon"] || maskMap.hexagon;
+      rules.push(baseSel + " " + innerCls + " { clip-path: " + clipVal + " !important; -webkit-clip-path: " + clipVal + " !important; }");
+    } else if (styleNode.type === "css_text_fx") {
+      var gs = p.glowSize != null ? p.glowSize : 16;
+      var gc = p.glowColor || "#38bdf8";
+      var sw = Number(p.strokeWidth) || 0;
+      var sc = p.strokeColor || "#ffffff";
+      rules.push(
+        baseSel + " " + innerCls + " > * { " +
+        (gs > 0 ? "text-shadow: 0 0 " + gs + "px " + gc + ", 0 2px 10px rgba(0,0,0,0.35) !important; " : "") +
+        (sw > 0 ? "-webkit-text-stroke: " + sw + "px " + sc + " !important; " : "") + "}"
+      );
+    } else if (styleNode.type === "css_responsive_hide") {
+      if (p.rule === "hideMobile") {
+        rules.push("@media (max-width: 480px) { " + baseSel + " { display: none !important; } }");
+      } else if (p.rule === "hideDesktop") {
+        rules.push("@media (min-width: 901px) { " + baseSel + " { display: none !important; } }");
+      } else if (p.rule === "mobileOnly") {
+        rules.push("@media (min-width: 481px) { " + baseSel + " { display: none !important; } }");
+      }
+    } else if (styleNode.type === "css_surface" || styleNode.type === "css_glass") {
       var bg = p.bgColor || p.tintColor || "#ffffff";
-      var borderCol = p.borderColor || "#e2e8f0";
+      var borderCol = p.borderColor || "#dcdcdc";
       var rad = p.radius != null ? p.radius : 12;
       var elevMap = {
         flat: "none",
-        soft: "0 4px 12px rgba(15, 23, 42, 0.08)",
-        medium: "0 10px 26px rgba(15, 23, 42, 0.12)",
-        deep: "0 20px 44px rgba(15, 23, 42, 0.18)"
+        soft: "0 4px 12px rgba(0, 0, 0, 0.08)",
+        medium: "0 10px 26px rgba(0, 0, 0, 0.14)",
+        deep: "0 20px 44px rgba(0, 0, 0, 0.22)"
       };
       var shadowVal = elevMap[p.elevation || "medium"] || elevMap.medium;
       rules.push(baseSel + " { border-radius: " + rad + "px !important; box-shadow: " + shadowVal + " !important; }");
@@ -701,7 +884,7 @@
         "text-transform: " + (p.transform || "none") + " !important; }"
       );
     } else if (styleNode.type === "css_glow") {
-      var glowRgba = hexToRgba(p.color || "#6366f1", p.intensity != null ? p.intensity : 0.75);
+      var glowRgba = hexToRgba(p.color || "#525252", p.intensity != null ? p.intensity : 0.75);
       var spread = p.spread != null ? p.spread : 26;
       var inset = p.inset ? "inset " : "";
       if (p.inset) {
@@ -710,7 +893,7 @@
         rules.push(baseSel + " { box-shadow: " + inset + "0 0 " + spread + "px " + glowRgba + " !important; }");
       }
     } else if (styleNode.type === "css_gradient") {
-      var grad = "linear-gradient(" + (p.angle != null ? p.angle : 135) + "deg, " + (p.color1 || "#6366f1") + ", " + (p.color2 || "#ec4899") + ")";
+      var grad = "linear-gradient(" + (p.angle != null ? p.angle : 135) + "deg, " + (p.color1 || "#262626") + ", " + (p.color2 || "#8c8c8c") + ")";
       if (p.applyTo === "text") {
         rules.push(
           baseSel + " " + innerCls + " > * { " +
@@ -726,7 +909,7 @@
     } else if (styleNode.type === "css_border") {
       var bw = p.width != null ? p.width : 2;
       var bs = p.style || "solid";
-      var bc = p.color || "#818cf8";
+      var bc = p.color || "#737373";
       var br = p.radius != null ? p.radius : 18;
       rules.push(baseSel + " { border-radius: " + br + "px !important; }");
       rules.push(
@@ -755,7 +938,7 @@
     } else if (styleNode.type === "css_hover") {
       var dur = p.duration != null ? p.duration : 0.25;
       var hoverTf = "translateY(" + (p.liftY != null ? p.liftY : -6) + "px) scale(" + (p.scale != null ? p.scale : 1.05) + ")";
-      var hoverGlow = p.glow ? "box-shadow: 0 14px 32px " + hexToRgba(p.glowColor || "#6366f1", 0.55) + " !important;" : "";
+      var hoverGlow = p.glow ? "box-shadow: 0 14px 32px " + hexToRgba(p.glowColor || "#525252", 0.55) + " !important;" : "";
       rules.push(baseSel + " { transition: transform " + dur + "s ease, box-shadow " + dur + "s ease !important; }");
       rules.push(baseSel + ":hover { transform: " + hoverTf + " !important; " + hoverGlow + " z-index: 20; }");
     } else if (styleNode.type === "css_custom_props") {
@@ -774,7 +957,7 @@
       var side = p.side || "left";
       var barProp = side === "top" ? "border-top" : side === "bottom" ? "border-bottom" : "border-left";
       var th = p.thickness != null ? p.thickness : 5;
-      var col = p.color || "#4f46e5";
+      var col = p.color || "#262626";
       var barRad = p.radius != null ? p.radius : 12;
       rules.push(baseSel + " { border-radius: " + barRad + "px !important; }");
       rules.push(
@@ -924,7 +1107,7 @@
           "position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 16px;border-radius:10px;" +
           "color:#fff;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;" +
           "box-shadow:0 12px 30px rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.18);" +
-          "background:" + (accent || "#4f46e5") + ";";
+          "background:" + (accent || "#1f1f1f") + ";";
         document.body.appendChild(toast);
         setTimeout(function () {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
@@ -1011,7 +1194,7 @@
           targetEl.dataset.pcHighlighted = active ? "0" : "1";
           targetEl.style.transition = "box-shadow 0.2s ease, transform 0.2s ease";
           if (!active) {
-            targetEl.style.boxShadow = "0 0 0 3px " + (p.color || "#ec4899") + ", 0 10px 28px rgba(0,0,0,0.3)";
+            targetEl.style.boxShadow = "0 0 0 3px " + (p.color || "#737373") + ", 0 10px 28px rgba(0,0,0,0.3)";
             targetEl.style.transform = "scale(" + (p.scale || 1.05) + ")";
           } else {
             targetEl.style.boxShadow = "";
@@ -1067,12 +1250,12 @@
             targetEl.dataset.pcOrigBg = innerBox.style.background || "";
             targetEl.dataset.pcOrigColor = innerBox.style.color || "";
             innerBox.style.transition = "background 0.22s ease, color 0.22s ease";
-            innerBox.style.background = p.darkBg || "#0f172a";
-            innerBox.style.color = p.darkText || "#f8fafc";
+            innerBox.style.background = p.darkBg || "#141414";
+            innerBox.style.color = p.darkText || "#f5f5f5";
             innerBox.querySelectorAll("*").forEach(function (ch) {
               if (!ch.dataset.pcOrigChildColor) ch.dataset.pcOrigChildColor = ch.style.color || "";
               if (!ch.dataset.pcOrigChildBg) ch.dataset.pcOrigChildBg = ch.style.background || "";
-              ch.style.color = p.darkText || "#f8fafc";
+              ch.style.color = p.darkText || "#f5f5f5";
               if (ch.style.background && ch.style.background !== "transparent") {
                 ch.style.background = "transparent";
               }
@@ -1094,6 +1277,60 @@
           targetEl.dataset.pcFilterStep = String(curStep);
           filterBox.style.transition = "filter 0.25s ease";
           filterBox.style.filter = cycle[curStep];
+        } else if (action.type === "js_scroll_to_el") {
+          if (targetEl && typeof targetEl.scrollIntoView === "function") {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        } else if (action.type === "js_counter_anim") {
+          if (!targetEl) return;
+          var countEl =
+            targetEl.querySelector(".el-text-content, .el-quote-body, .el-button-node, [data-font-target]") ||
+            targetEl.querySelector(innerCls) ||
+            targetEl;
+          var endNum = Number(p.targetVal) || 100;
+          var durMs = Math.max(200, Number(p.duration) || 900);
+          var pref = p.prefix != null ? String(p.prefix) : "";
+          var suff = p.suffix != null ? String(p.suffix) : "";
+          var t0 = Date.now();
+          var stepIv = setInterval(function () {
+            var frac = Math.min(1, (Date.now() - t0) / durMs);
+            var eased = 1 - Math.pow(1 - frac, 3);
+            countEl.textContent = pref + Math.round(endNum * eased) + suff;
+            if (frac >= 1) clearInterval(stepIv);
+          }, 24);
+        } else if (action.type === "js_confetti_burst") {
+          if (!targetEl || typeof targetEl.getBoundingClientRect !== "function") return;
+          var rect = targetEl.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var count = Math.min(32, Math.max(4, Number(p.count) || 14));
+          var rad = Math.max(24, Number(p.spread) || 80);
+          var spCol = p.color || "#38bdf8";
+          for (var si = 0; si < count; si++) {
+            var dot = document.createElement("span");
+            var ang = (Math.PI * 2 * si) / count;
+            var dist = rad * (0.65 + (si % 3) * 0.2);
+            var dx = Math.round(Math.cos(ang) * dist);
+            var dy = Math.round(Math.sin(ang) * dist);
+            dot.style.cssText =
+              "position:fixed;left:" + cx + "px;top:" + cy + "px;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9999;" +
+              "background:" + spCol + ";box-shadow:0 0 8px " + spCol + ";";
+            document.body.appendChild(dot);
+            if (typeof dot.animate === "function") {
+              dot.animate(
+                [
+                  { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+                  { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.2)", opacity: 0 }
+                ],
+                { duration: 620, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+              );
+            }
+            (function (nodeRef) {
+              setTimeout(function () {
+                if (nodeRef.parentNode) nodeRef.parentNode.removeChild(nodeRef);
+              }, 640);
+            })(dot);
+          }
         }
       }
 
@@ -1168,6 +1405,24 @@
           cleanups.push(function () {
             clearInterval(iv);
           });
+        } else if (b.triggerType === "js_on_scroll_view") {
+          var onceOnly = !b.triggerParams || b.triggerParams.once !== false;
+          if (typeof IntersectionObserver === "function") {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                runActionList(b.actions, entry.target);
+                if (onceOnly) io.unobserve(entry.target);
+              });
+            }, { threshold: 0.2 });
+            targets.forEach(function (el) { io.observe(el); });
+            cleanups.push(function () { io.disconnect(); });
+          } else {
+            var scrollT = setTimeout(function () {
+              targets.forEach(function (el) { runActionList(b.actions, el); });
+            }, 120);
+            cleanups.push(function () { clearTimeout(scrollT); });
+          }
         }
       });
 

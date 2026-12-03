@@ -23,12 +23,12 @@
       wrapperStyles.push("transform:rotate(" + el.rotation + "deg)");
       wrapperStyles.push("transform-origin:center center");
     }
-    var shadowCss = Media.formatBoxShadow ? Media.formatBoxShadow(el) : (el.shadow ? "0 14px 34px rgba(15,23,42,0.22)" : "none");
+    var shadowCss = Media.formatBoxShadow ? Media.formatBoxShadow(el) : (el.shadow ? "0 14px 34px rgba(0,0,0,0.22)" : "none");
     if (shadowCss && shadowCss !== "none") {
       wrapperStyles.push("box-shadow:" + shadowCss);
     }
     if (el.type !== "shape" && el.type !== "button" && el.borderWidth && el.borderWidth > 0) {
-      wrapperStyles.push("border:" + el.borderWidth + "px " + (el.borderStyle || "solid") + " " + (el.borderColor || "#cbd5e1"));
+      wrapperStyles.push("border:" + el.borderWidth + "px " + (el.borderStyle || "solid") + " " + (el.borderColor || "#cccccc"));
     }
     if (el.mixBlendMode && el.mixBlendMode !== "normal") {
       wrapperStyles.push("mix-blend-mode:" + el.mixBlendMode);
@@ -61,7 +61,7 @@
         '<div data-font-target="1" style="width:100%;height:100%;box-sizing:border-box;white-space:pre-wrap;word-break:break-word;' +
         "line-height:" + (el.lineHeight || 1.4) + ";" +
         "letter-spacing:" + (el.letterSpacing || 0) + "px;" +
-        (el.textShadow ? "text-shadow:0 2px 10px rgba(15,23,42,0.32);" : "") +
+        (el.textShadow ? "text-shadow:0 2px 10px rgba(0,0,0,0.32);" : "") +
         "font-size:" + el.fontSize + "px;" +
         "font-weight:" + el.fontWeight + ";" +
         "font-style:" + el.fontStyle + ";" +
@@ -78,9 +78,9 @@
         '<blockquote data-font-target="1" style="margin:0;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:16px 20px;' +
         "line-height:" + (el.lineHeight || 1.45) + ";" +
         "letter-spacing:" + (el.letterSpacing || 0) + "px;" +
-        "background:" + (el.bgColor || "#f1f5f9") + ";" +
-        "color:" + (el.color || "#1e293b") + ";" +
-        "border-left:4px solid " + (el.accentColor || "#6366f1") + ";" +
+        "background:" + (el.bgColor || "#f2f2f2") + ";" +
+        "color:" + (el.color || "#1c1c1c") + ";" +
+        "border-left:4px solid " + (el.accentColor || "#404040") + ";" +
         "border-radius:" + radius + "px;" +
         "font-family:" + Media.escapeAttr(el.fontFamily) + ";" +
         "font-size:" + el.fontSize + "px;" +
@@ -96,7 +96,7 @@
       var targetAttr = el.newTab ? ' target="_blank" rel="noopener noreferrer"' : "";
       var btnApp = Catalog && Catalog.getButtonAppearance
         ? Catalog.getButtonAppearance(el)
-        : { background: el.bgColor || "#4f46e5", color: el.color || "#ffffff", border: "none", borderRadius: radius, letterSpacing: "0px" };
+        : { background: el.bgColor || "#1c1c1c", color: el.color || "#ffffff", border: "none", borderRadius: radius, letterSpacing: "0px" };
       inner =
         '<a data-font-target="1" href="' + Media.escapeAttr(el.href || "#") + '"' + targetAttr + ' style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:' +
         el.fontWeight + ";font-size:" + el.fontSize + "px;font-family:" + Media.escapeAttr(el.fontFamily) +
@@ -142,15 +142,15 @@
 
       if (el.styleMode === "minimal") {
         inner =
-          '<div style="width:100%;height:100%;display:flex;align-items:center;padding:10px 14px;box-sizing:border-box;background:' + (el.bgColor || "#111827") + ';">' +
+          '<div style="width:100%;height:100%;display:flex;align-items:center;padding:10px 14px;box-sizing:border-box;background:' + (el.bgColor || "#141414") + ';">' +
             '<audio ' + aAttrs + ' style="width:100%;"></audio>' +
           "</div>";
       } else {
         inner =
           '<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 14px;box-sizing:border-box;background:' +
-          (el.bgColor || "#111827") + ";color:" + (el.color || "#f8fafc") + ';">' +
+          (el.bgColor || "#141414") + ";color:" + (el.color || "#f5f5f5") + ';">' +
             '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
-              '<div style="width:34px;height:34px;border-radius:9px;background:' + (el.accentColor || "#6366f1") + ';display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">♪</div>' +
+              '<div style="width:34px;height:34px;border-radius:4px;background:' + (el.accentColor || "#404040") + ';display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">♪</div>' +
               '<div style="min-width:0;flex:1;">' +
                 '<div style="font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + Media.escapeHtml(el.title || "Audio Track") + "</div>" +
                 '<div style="font-size:11.5px;opacity:0.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + Media.escapeHtml(el.artist || "") + "</div>" +
@@ -170,13 +170,13 @@
       if (el.shapeKind === "pill") shapeR = 999;
       else if (el.shapeKind === "rect") shapeR = 0;
       inner =
-        '<div style="width:100%;height:100%;box-sizing:border-box;background:' + (el.bgColor || "#e2e8f0") +
+        '<div style="width:100%;height:100%;box-sizing:border-box;background:' + (el.bgColor || "#e5e5e5") +
         ";border:" + (el.borderWidth || 0) + "px solid " + (el.borderColor || "transparent") +
         ";border-radius:" + shapeR + 'px;"></div>';
     } else if (el.type === "divider") {
       inner =
         '<div style="width:100%;height:100%;display:flex;align-items:center;">' +
-          '<div style="width:100%;border-top:' + (el.lineThickness || 2) + "px " + (el.lineStyle || "solid") + " " + (el.lineColor || "#cbd5e1") + ';"></div>' +
+          '<div style="width:100%;border-top:' + (el.lineThickness || 2) + "px " + (el.lineStyle || "solid") + " " + (el.lineColor || "#cccccc") + ';"></div>' +
         "</div>";
     } else if (el.type === "navbar" || el.type === "dropdown" || el.type === "tabs" || el.type === "accordion") {
       var Catalog = global.PageCraftCatalog;
@@ -222,7 +222,7 @@
       .join("\n");
 
     var safeBg = String(page.background || "#ffffff").replace(/[<>]/g, "");
-    var safeStageBg = String(page.stageBackground || "#0f172a").replace(/[<>]/g, "");
+    var safeStageBg = String(page.stageBackground || "#0d0d0d").replace(/[<>]/g, "");
     var safeFont = String(page.fontFamily || "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif").replace(/[<>]/g, "");
     var animCss = LayoutAnim ? LayoutAnim.getAnimationsCss() : "";
     var widgetCss = LayoutAnim && LayoutAnim.getInteractiveWidgetCss ? LayoutAnim.getInteractiveWidgetCss() : "";

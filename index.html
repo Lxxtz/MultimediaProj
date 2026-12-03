@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PageCraft — Visual Webpage Builder</title>
-  <link rel="stylesheet" href="styles/editor.css" />
+  <link rel="stylesheet" href="styles/editor.css?v=20261203d" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- Top Studio Toolbar -->
     <header id="topbar" class="topbar">
       <div class="topbar-left">
-        <button id="btn-toggle-sidebar" class="icon-btn" title="Toggle Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
+        <button id="btn-toggle-sidebar" class="icon-btn hidden" title="Toggle Elements &amp; Options (Ctrl+B)" aria-label="Toggle Menu">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2"></rect>
             <line x1="9" y1="3" x2="9" y2="21"></line>
@@ -138,19 +138,19 @@
         </button>
         <button id="btn-clear" class="btn btn-ghost" title="Clear canvas">Clear</button>
         <button id="btn-preview" class="btn btn-secondary" title="Toggle Live Webpage Preview">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
           <span>Preview</span>
         </button>
         <button id="btn-export" class="btn btn-primary" title="Export or view standalone HTML webpage">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Export HTML</span>
+          <span>Export</span>
         </button>
         <button id="btn-shortcuts" class="icon-btn" title="Keyboard shortcuts &amp; layout tips" aria-label="Keyboard shortcuts">?</button>
       </div>
@@ -158,156 +158,165 @@
 
     <!-- Main Studio Layout (Design Canvas) -->
     <div id="design-editor-view" class="studio-body">
-      <!-- Left Component Sidebar -->
-      <aside id="sidebar" class="sidebar" aria-label="Builder sidebar">
-        <div class="sidebar-tabs" role="tablist">
-          <button class="sidebar-tab active" data-tab="add" role="tab" aria-selected="true">Add Elements</button>
-          <button class="sidebar-tab" data-tab="layers" role="tab" aria-selected="false">Layers</button>
-          <button class="sidebar-tab" data-tab="page" role="tab" aria-selected="false">Page</button>
-        </div>
+      <div id="sidebar-resizer" class="panel-resizer hidden" aria-hidden="true"></div>
 
-        <!-- Tab 1: Add Elements -->
-        <div id="tab-add" class="sidebar-panel active">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="component-search" type="search" placeholder="Search audio, video, text..." aria-label="Search elements" />
+      <!-- Workspace Stage Pane -->
+      <div class="stage-pane">
+        <button id="btn-design-launcher" type="button" class="round-add-trigger" title="Open Elements, Layers &amp; Page Options (Ctrl+B)" aria-label="Open Elements &amp; Options" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+
+        <!-- Floating Top-Left Dropdown Showcase -->
+        <aside id="sidebar" class="sidebar collapsed" aria-label="Builder options showcase">
+          <div class="sidebar-tabs" role="tablist">
+            <button class="sidebar-tab active" data-tab="add" role="tab" aria-selected="true">Elements</button>
+            <button class="sidebar-tab" data-tab="layers" role="tab" aria-selected="false">Layers</button>
+            <button class="sidebar-tab" data-tab="page" role="tab" aria-selected="false">Page</button>
           </div>
 
-          <div id="component-palette" class="component-palette"></div>
-
-          <div class="sidebar-tip">
-            <span>Click or drag to place • Right-click elements to style • Hold Alt while dragging to bypass snap</span>
-          </div>
-        </div>
-
-        <!-- Tab 2: Layers -->
-        <div id="tab-layers" class="sidebar-panel">
-          <div class="panel-header-row">
-            <span class="panel-subtitle">Stacking Order (Top to Bottom)</span>
-            <span id="layer-count-badge" class="badge">0</span>
-          </div>
-          <div id="layers-list" class="layers-list"></div>
-        </div>
-
-        <!-- Tab 3: Page Settings -->
-        <div id="tab-page" class="sidebar-panel">
-          <div class="page-settings">
-            <div class="setting-group">
-              <label class="setting-label">Canvas Size (px)</label>
-              <div class="two-col-inputs">
-                <label class="mini-field">
-                  <span>Width</span>
-                  <input id="page-width-input" type="number" min="320" max="2400" step="10" value="1120" />
-                </label>
-                <label class="mini-field">
-                  <span>Height</span>
-                  <input id="page-height-input" type="number" min="400" max="6000" step="20" value="760" />
-                </label>
-              </div>
+          <!-- Tab 1: Add Elements -->
+          <div id="tab-add" class="sidebar-panel active">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="component-search" type="search" placeholder="Search audio, video, text..." aria-label="Search elements" />
             </div>
 
-            <div class="setting-group">
-              <label class="setting-label">Page Background Color</label>
-              <div class="color-input-row">
-                <input id="page-bg-color" type="color" value="#ffffff" />
-                <input id="page-bg-text" type="text" value="#ffffff" placeholder="#ffffff or CSS gradient" />
-              </div>
-              <div class="swatch-grid" id="page-bg-presets">
-                <button class="swatch-btn" data-bg="#ffffff" style="background:#ffffff" title="Clean White"></button>
-                <button class="swatch-btn" data-bg="#f8fafc" style="background:#f8fafc" title="Soft Slate"></button>
-                <button class="swatch-btn" data-bg="#fefce8" style="background:#fefce8" title="Warm Cream"></button>
-                <button class="swatch-btn" data-bg="#0f172a" style="background:#0f172a" title="Midnight"></button>
-                <button class="swatch-btn" data-bg="linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)" style="background:linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)" title="Silk Gray"></button>
-                <button class="swatch-btn" data-bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%)" title="Indigo Dusk"></button>
-                <button class="swatch-btn" data-bg="linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" style="background:linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" title="Deep Teal"></button>
-                <button class="swatch-btn" data-bg="linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" style="background:linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" title="Warm Peach"></button>
-              </div>
-            </div>
+            <div id="component-palette" class="component-palette"></div>
 
-            <div class="setting-group">
-              <label class="setting-label">Snap &amp; Grid</label>
-              <label class="checkbox-row">
-                <input id="page-show-grid" type="checkbox" checked />
-                <span>Show subtle alignment grid</span>
-              </label>
-              <label class="mini-field" style="margin-top: 8px;">
-                <span>Grid step (px)</span>
-                <input id="page-grid-size" type="number" min="4" max="64" step="2" value="12" />
-              </label>
-            </div>
-
-            <div class="setting-group">
-              <label class="setting-label">Responsive Auto-Align</label>
-              <label class="checkbox-row">
-                <input id="page-auto-align" type="checkbox" checked />
-                <span>Auto-align elements on screen size change</span>
-              </label>
-              <button id="btn-auto-align-now" type="button" class="btn btn-secondary btn-sm" style="margin-top: 6px;">Reflow &amp; Align Layout Now</button>
-              <div class="two-col-inputs" style="margin-top: 2px;">
-                <button id="btn-snap-all-grid" type="button" class="btn btn-secondary btn-sm">Snap to Grid</button>
-                <button id="btn-tidy-stack" type="button" class="btn btn-secondary btn-sm">Tidy Stack</button>
-              </div>
-            </div>
-
-            <div class="setting-group">
-              <label class="setting-label">Typography &amp; Outer Backdrop</label>
-              <label class="mini-field">
-                <span>Default Page Font</span>
-                <select id="page-font-family" class="form-select"></select>
-              </label>
-              <label class="mini-field">
-                <span>Export Outer Backdrop</span>
-                <select id="page-stage-bg" class="form-select">
-                  <option value="#0f172a">Midnight Navy (#0f172a)</option>
-                  <option value="#f1f5f9">Clean Light Gray (#f1f5f9)</option>
-                  <option value="#ffffff">Pure White (#ffffff)</option>
-                  <option value="#090d16">Deep Obsidian (#090d16)</option>
-                  <option value="#fafaf9">Warm Paper (#fafaf9)</option>
-                </select>
-              </label>
+            <div class="sidebar-tip">
+              <span>Click or drag to canvas • Right-click elements to style • Alt + drag bypasses snap</span>
             </div>
           </div>
-        </div>
-      </aside>
 
-      <div id="sidebar-resizer" class="panel-resizer" title="Drag to resize sidebar • Double-click to reset" aria-hidden="true"></div>
+          <!-- Tab 2: Layers -->
+          <div id="tab-layers" class="sidebar-panel">
+            <div class="panel-header-row">
+              <span class="panel-subtitle">Stacking Order (Top to Bottom)</span>
+              <span id="layer-count-badge" class="badge">0</span>
+            </div>
+            <div id="layers-list" class="layers-list"></div>
+          </div>
 
-      <!-- Workspace Stage -->
-      <main id="stage-scroll" class="stage-scroll">
-        <div id="canvas-stage" class="canvas-stage">
-          <div id="canvas-zoom-wrap" class="canvas-zoom-wrap">
-            <div id="webpage-canvas" class="webpage-canvas show-grid" tabindex="0" aria-label="Webpage canvas">
-              <div id="canvas-elements" class="canvas-elements"></div>
-              <div id="snap-guides-layer" class="snap-guides-layer" aria-hidden="true"></div>
-              <div id="selection-hud" class="selection-hud hidden" aria-hidden="true"></div>
-              <div id="empty-canvas-state" class="empty-canvas-state">
-                <div class="empty-icon">
-                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <path d="M21 15l-5-5L5 21"></path>
-                  </svg>
-                </div>
-                <h3>Start Building Your Webpage</h3>
-                <p>Click or drag <strong>Image</strong>, <strong>Video</strong>, <strong>Audio</strong>, <strong>Text</strong>, or other blocks from the left sidebar onto this canvas.</p>
-                <div class="empty-actions">
-                  <button class="btn btn-secondary btn-sm" data-quick-add="heading">+ Add Heading</button>
-                  <button class="btn btn-secondary btn-sm" data-quick-add="image">+ Add Image</button>
-                  <button class="btn btn-secondary btn-sm" data-quick-add="video">+ Add Video</button>
-                  <button class="btn btn-secondary btn-sm" data-quick-add="audio">+ Add Audio</button>
-                  <button class="btn btn-primary btn-sm" id="btn-empty-templates">Browse Templates</button>
+          <!-- Tab 3: Page Settings -->
+          <div id="tab-page" class="sidebar-panel">
+            <div class="page-settings">
+              <div class="setting-group">
+                <label class="setting-label">Canvas Size (px)</label>
+                <div class="two-col-inputs">
+                  <label class="mini-field">
+                    <span>Width</span>
+                    <input id="page-width-input" type="number" min="320" max="2400" step="10" value="1120" />
+                  </label>
+                  <label class="mini-field">
+                    <span>Height</span>
+                    <input id="page-height-input" type="number" min="400" max="6000" step="20" value="760" />
+                  </label>
                 </div>
               </div>
-            </div>
-            <div id="canvas-height-resizer" class="canvas-height-resizer" title="Drag to resize page height">
-              <span class="resizer-pill"></span>
-              <span id="canvas-size-readout" class="resizer-readout">1120 × 760</span>
+
+              <div class="setting-group">
+                <label class="setting-label">Page Background Color</label>
+                <div class="color-input-row">
+                  <input id="page-bg-color" type="color" value="#ffffff" />
+                  <input id="page-bg-text" type="text" value="#ffffff" placeholder="#ffffff or CSS gradient" />
+                </div>
+                <div class="swatch-grid" id="page-bg-presets">
+                  <button class="swatch-btn" data-bg="#ffffff" style="background:#ffffff" title="Pure White"></button>
+                  <button class="swatch-btn" data-bg="#f8fafc" style="background:#f8fafc" title="Soft Ice"></button>
+                  <button class="swatch-btn" data-bg="#fefce8" style="background:#fefce8" title="Warm Cream"></button>
+                  <button class="swatch-btn" data-bg="#0f172a" style="background:#0f172a" title="Midnight Slate"></button>
+                  <button class="swatch-btn" data-bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%)" title="Indigo Dusk"></button>
+                  <button class="swatch-btn" data-bg="linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" style="background:linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)" title="Deep Teal"></button>
+                  <button class="swatch-btn" data-bg="linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" style="background:linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" title="Warm Peach"></button>
+                  <button class="swatch-btn" data-bg="linear-gradient(135deg, #262626 0%, #0a0a0a 100%)" style="background:linear-gradient(135deg, #262626 0%, #0a0a0a 100%)" title="Dark Graphite"></button>
+                </div>
+              </div>
+
+              <div class="setting-group">
+                <label class="setting-label">Snap &amp; Grid</label>
+                <label class="checkbox-row">
+                  <input id="page-show-grid" type="checkbox" checked />
+                  <span>Show subtle alignment grid</span>
+                </label>
+                <label class="mini-field" style="margin-top: 8px;">
+                  <span>Grid step (px)</span>
+                  <input id="page-grid-size" type="number" min="4" max="64" step="2" value="12" />
+                </label>
+              </div>
+
+              <div class="setting-group">
+                <label class="setting-label">Responsive Auto-Align</label>
+                <label class="checkbox-row">
+                  <input id="page-auto-align" type="checkbox" checked />
+                  <span>Auto-align elements on screen size change</span>
+                </label>
+                <button id="btn-auto-align-now" type="button" class="btn btn-secondary btn-sm" style="margin-top: 6px;">Reflow &amp; Align Layout Now</button>
+                <div class="two-col-inputs" style="margin-top: 2px;">
+                  <button id="btn-snap-all-grid" type="button" class="btn btn-secondary btn-sm">Snap to Grid</button>
+                  <button id="btn-tidy-stack" type="button" class="btn btn-secondary btn-sm">Tidy Stack</button>
+                </div>
+              </div>
+
+              <div class="setting-group">
+                <label class="setting-label">Typography &amp; Outer Backdrop</label>
+                <label class="mini-field">
+                  <span>Default Page Font</span>
+                  <select id="page-font-family" class="form-select"></select>
+                </label>
+                <label class="mini-field">
+                  <span>Export Outer Backdrop</span>
+                  <select id="page-stage-bg" class="form-select">
+                    <option value="#0d0d0d">Obsidian Charcoal (#0d0d0d)</option>
+                    <option value="#ebebeb">Light Ash (#ebebeb)</option>
+                    <option value="#ffffff">Pure White (#ffffff)</option>
+                    <option value="#000000">Deep Void (#000000)</option>
+                    <option value="#f5f5f5">Studio Paper (#f5f5f5)</option>
+                  </select>
+                </label>
+              </div>
             </div>
           </div>
-        </div>
+        </aside>
+
+        <main id="stage-scroll" class="stage-scroll">
+          <div id="canvas-stage" class="canvas-stage">
+            <div id="canvas-zoom-wrap" class="canvas-zoom-wrap">
+              <div id="webpage-canvas" class="webpage-canvas show-grid" tabindex="0" aria-label="Webpage canvas">
+                <div id="canvas-elements" class="canvas-elements"></div>
+                <div id="snap-guides-layer" class="snap-guides-layer" aria-hidden="true"></div>
+                <div id="selection-hud" class="selection-hud hidden" aria-hidden="true"></div>
+                <div id="empty-canvas-state" class="empty-canvas-state">
+                  <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <path d="M21 15l-5-5L5 21"></path>
+                    </svg>
+                  </div>
+                  <h3>Start Building Your Webpage</h3>
+                  <p>Click the <strong>+</strong> button at top-left to add <strong>Image</strong>, <strong>Video</strong>, <strong>Audio</strong>, <strong>Text</strong>, or interactive UI onto this canvas.</p>
+                  <div class="empty-actions">
+                    <button class="btn btn-secondary btn-sm" data-quick-add="heading">+ Add Heading</button>
+                    <button class="btn btn-secondary btn-sm" data-quick-add="image">+ Add Image</button>
+                    <button class="btn btn-secondary btn-sm" data-quick-add="video">+ Add Video</button>
+                    <button class="btn btn-secondary btn-sm" data-quick-add="audio">+ Add Audio</button>
+                    <button class="btn btn-primary btn-sm" id="btn-empty-templates">Browse Templates</button>
+                  </div>
+                </div>
+              </div>
+              <div id="canvas-height-resizer" class="canvas-height-resizer" title="Drag to resize page height">
+                <span class="resizer-pill"></span>
+                <span id="canvas-size-readout" class="resizer-readout">1120 × 760</span>
+              </div>
+            </div>
+          </div>
+        </main>
 
         <div id="selection-inspector-bar" class="selection-inspector-bar hidden" aria-label="Selected element layout controls">
           <div class="sib-fields">
@@ -342,63 +351,74 @@
           <span>Live Webpage Preview — All controls &amp; links are interactive</span>
           <button id="btn-exit-preview" class="btn btn-primary btn-sm">Back to Editor</button>
         </div>
-      </main>
+      </div>
     </div>
 
     <!-- ComfyUI-Style Node FX & JS Logic Editor -->
     <div id="node-editor-view" class="node-editor-view hidden">
-      <aside id="node-sidebar" class="node-sidebar" aria-label="Node library">
-        <div class="ne-sidebar-header">
-          <strong>Node Library</strong>
-          <span class="badge">No-Code CSS &amp; JS</span>
-        </div>
-        <div class="search-box" style="margin-bottom: 10px;">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="node-search" type="search" placeholder="Search CSS or JS nodes..." aria-label="Search nodes" />
-        </div>
-
-        <div class="ne-recipes-box">
-          <div class="ne-cat-title"><span>1-Click Recipes</span></div>
-          <div class="ne-recipes-grid">
-            <button type="button" class="ne-recipe-btn" data-node-recipe="elevated_cards">Card Surface &amp; Hover</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="navbar_fx">Navbar Submenus &amp; Bar</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="btn_audio">Click → Media &amp; Toast</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="image_frame">Framed Image Shadow</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="hero_motion">Hero Type &amp; Motion</button>
-            <button type="button" class="ne-recipe-btn" data-node-recipe="theme_toggle">Click → Light / Dark Card</button>
-          </div>
-        </div>
-
-        <div id="node-palette-list" class="ne-palette-list"></div>
-      </aside>
-
-      <div id="node-sidebar-resizer" class="panel-resizer" title="Drag to resize Node Library • Double-click to reset" aria-hidden="true"></div>
+      <div id="node-sidebar-resizer" class="panel-resizer hidden" aria-hidden="true"></div>
 
       <section id="node-graph-stage" class="node-graph-stage" aria-label="Node graph canvas">
+        <button id="btn-node-launcher" type="button" class="round-add-trigger" title="Open Node FX Library &amp; Recipes (Ctrl+B)" aria-label="Open Node Library" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+
+        <aside id="node-sidebar" class="node-sidebar collapsed" aria-label="Node library showcase">
+          <div class="ne-sidebar-header">
+            <strong>Node Library</strong>
+            <span class="badge">No-Code CSS &amp; JS</span>
+          </div>
+          <div class="search-box" style="margin-bottom: 10px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="node-search" type="search" placeholder="Search CSS or JS nodes..." aria-label="Search nodes" />
+          </div>
+
+          <div class="ne-recipes-box">
+            <div class="ne-cat-title"><span>1-Click Recipes</span></div>
+            <div class="ne-recipes-grid">
+              <button type="button" class="ne-recipe-btn" data-node-recipe="glass_cards">Frosted Glass Cards</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="neon_cta">Gradient + Sparkle CTA</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="scroll_reveal">Scroll Reveal + Counter</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="clip_gallery">Geometric Masked Photos</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="elevated_cards">Card Surface &amp; Hover</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="navbar_fx">Navbar Submenus &amp; Bar</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="btn_audio">Click → Media &amp; Toast</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="image_frame">Framed Image Shadow</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="hero_motion">Hero Type &amp; Motion</button>
+              <button type="button" class="ne-recipe-btn" data-node-recipe="theme_toggle">Click → Light / Dark Card</button>
+            </div>
+          </div>
+
+          <div id="node-palette-list" class="ne-palette-list"></div>
+        </aside>
+
         <div id="node-graph-world" class="node-graph-world">
           <svg id="node-wires-svg" class="node-wires-svg" aria-hidden="true"></svg>
           <div id="node-cards-layer" class="node-cards-layer"></div>
         </div>
 
         <div class="ne-guide-bar" aria-label="Workflow guide">
-          <span class="ne-guide-step"><i style="background:#f4f4f5;"></i> CSS FX</span>
+          <span class="ne-guide-step"><i style="background:#f5f5f5;"></i> CSS FX</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#a1a1aa;"></i> Target</span>
+          <span class="ne-guide-step"><i style="background:#a3a3a3;"></i> Target</span>
           <span class="ne-guide-sep">|</span>
-          <span class="ne-guide-step"><i style="background:#d4d4d8;"></i> Trigger</span>
+          <span class="ne-guide-step"><i style="background:#d4d4d4;"></i> Trigger</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#71717a;"></i> Action</span>
+          <span class="ne-guide-step"><i style="background:#737373;"></i> Action</span>
           <span class="ne-guide-arrow">→</span>
-          <span class="ne-guide-step"><i style="background:#a1a1aa;"></i> Target</span>
+          <span class="ne-guide-step"><i style="background:#a3a3a3;"></i> Target</span>
           <span class="ne-guide-hint">Drag or click ports to wire</span>
         </div>
 
         <div id="node-empty-hint" class="ne-empty-hint">
           <h3>No-Code CSS &amp; Interactive JS Node Graph</h3>
-          <p>Click or drag nodes from the left—or <strong>right-click anywhere here</strong> to add nodes. Wire <strong>CSS Effects</strong> and <strong>JS Triggers → Actions</strong> into any <strong>Element</strong> or <strong>Tag Target</strong> and watch the Live Preview update instantly.</p>
+          <p>Click the <strong>+</strong> button at top-left or <strong>right-click anywhere here</strong> to showcase all CSS &amp; JS nodes and 1-click recipes. Wire into any <strong>Element</strong> or <strong>Tag Target</strong> to see live results.</p>
         </div>
 
         <div class="ne-top-hud">
@@ -414,6 +434,7 @@
             </svg>
             <span>Live Preview</span>
           </button>
+          <button id="node-auto-layout" type="button" class="btn btn-secondary btn-sm" title="Organize nodes cleanly into columns">Tidy</button>
           <button id="node-clear-graph" type="button" class="btn btn-secondary btn-sm">Clear</button>
           <button id="node-apply-preview" type="button" class="btn btn-primary btn-sm">Full Preview</button>
         </div>
@@ -491,13 +512,13 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="js/media-utils.js" defer></script>
-  <script src="js/layout-anim.js" defer></script>
-  <script src="js/node-compiler.js" defer></script>
-  <script src="js/templates.js" defer></script>
-  <script src="js/exporter.js" defer></script>
-  <script src="js/context-menu.js" defer></script>
-  <script src="js/node-editor.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/media-utils.js?v=20261203d" defer></script>
+  <script src="js/layout-anim.js?v=20261203d" defer></script>
+  <script src="js/node-compiler.js?v=20261203d" defer></script>
+  <script src="js/templates.js?v=20261203d" defer></script>
+  <script src="js/exporter.js?v=20261203d" defer></script>
+  <script src="js/context-menu.js?v=20261203d" defer></script>
+  <script src="js/node-editor.js?v=20261203d" defer></script>
+  <script src="js/app.js?v=20261203d" defer></script>
 </body>
 </html>
