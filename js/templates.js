@@ -60,11 +60,43 @@
     },
     {
       type: "button",
-      group: "typography",
-      groupTitle: "Typography",
+      group: "interactive",
+      groupTitle: "Interactive UI",
       label: "Button",
-      sub: "Clickable Link",
+      sub: "Clickable CTA Link",
       icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><line x1="9" y1="12" x2="15" y2="12"/></svg>'
+    },
+    {
+      type: "navbar",
+      group: "interactive",
+      groupTitle: "Interactive UI",
+      label: "Navbar",
+      sub: "Header + Submenus",
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="18" y2="12"/></svg>'
+    },
+    {
+      type: "dropdown",
+      group: "interactive",
+      groupTitle: "Interactive UI",
+      label: "Dropdown",
+      sub: "Submenu Button",
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M16 7.5l1.5 1.5L19 7.5"/><rect x="3" y="13" width="18" height="7" rx="2" opacity="0.6"/></svg>'
+    },
+    {
+      type: "tabs",
+      group: "interactive",
+      groupTitle: "Interactive UI",
+      label: "Tabs Panel",
+      sub: "Switchable Content",
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5M15 4v5"/></svg>'
+    },
+    {
+      type: "accordion",
+      group: "interactive",
+      groupTitle: "Interactive UI",
+      label: "Accordion",
+      sub: "Expandable FAQ",
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>'
     },
     {
       type: "shape",
@@ -89,14 +121,6 @@
       label: "Divider",
       sub: "Horizontal Rule",
       icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/></svg>'
-    },
-    {
-      type: "navbar",
-      group: "layout",
-      groupTitle: "Layout & Shapes",
-      label: "Navbar",
-      sub: "Header Bar",
-      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="18" y2="12"/></svg>'
     }
   ];
 
@@ -318,13 +342,123 @@
           name: "Navbar",
           width: 1020,
           height: 64,
-          brandText: "StudioWeb",
-          linksText: "Home, Features, Media, Contact",
+          brandText: "Acme Studio",
+          linksText: "Home, Solutions, Resources, Contact",
+          menuItems: [
+            { label: "Home", href: "#top", submenu: [] },
+            {
+              label: "Solutions",
+              href: "#solutions",
+              submenu: [
+                { label: "Web Builder", href: "#builder" },
+                { label: "Media Studio", href: "#media" },
+                { label: "Responsive Grids", href: "#responsive" }
+              ]
+            },
+            {
+              label: "Resources",
+              href: "#resources",
+              submenu: [
+                { label: "Templates", href: "#templates" },
+                { label: "Documentation", href: "#docs" }
+              ]
+            },
+            { label: "Contact", href: "#contact", submenu: [] }
+          ],
           bgColor: "#0f172a",
           color: "#f8fafc",
+          submenuBg: "#ffffff",
+          submenuText: "#0f172a",
+          accentColor: "#2563eb",
+          triggerMode: "hover",
           fontSize: 15,
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderRadius: 12,
+          borderRadius: 10,
+          shadow: true
+        };
+        break;
+      case "dropdown":
+        spec = {
+          name: "Dropdown Menu",
+          width: 210,
+          height: 44,
+          label: "Quick Actions",
+          items: [
+            { label: "Product Overview", href: "#overview" },
+            { label: "Case Studies", href: "#cases" },
+            { label: "Pricing Plans", href: "#pricing" },
+            { label: "Contact Sales", href: "#contact" }
+          ],
+          bgColor: "#ffffff",
+          color: "#0f172a",
+          borderColor: "#cbd5e1",
+          submenuBg: "#ffffff",
+          submenuText: "#0f172a",
+          accentColor: "#2563eb",
+          triggerMode: "click",
+          fontSize: 14,
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          borderRadius: 8,
+          shadow: true
+        };
+        break;
+      case "tabs":
+        spec = {
+          name: "Tabs Panel",
+          width: 480,
+          height: 210,
+          activeIndex: 0,
+          tabs: [
+            {
+              title: "Overview",
+              body: "Design clean, structured layouts with text, audio, video, and responsive navigation."
+            },
+            {
+              title: "Architecture",
+              body: "Wire CSS styles and interactive JS actions visually in the Node FX workspace without writing code."
+            },
+            {
+              title: "Deployment",
+              body: "Export self-contained HTML or deploy anywhere with Docker, Streamlit, or GitHub Pages."
+            }
+          ],
+          bgColor: "#ffffff",
+          color: "#0f172a",
+          borderColor: "#e2e8f0",
+          accentColor: "#2563eb",
+          fontSize: 14,
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          borderRadius: 10,
+          shadow: true
+        };
+        break;
+      case "accordion":
+        spec = {
+          name: "Accordion FAQ",
+          width: 480,
+          height: 240,
+          openIndex: 0,
+          items: [
+            {
+              title: "How does responsive auto-alignment work?",
+              body: "Layouts automatically reflow rows, card containers, and typography cleanly across Desktop, Tablet, and Mobile."
+            },
+            {
+              title: "Can I add custom interactive menus?",
+              body: "Yes — Navbars support multi-level dropdown submenus, alongside standalone Dropdowns, Tabs, and Accordions."
+            },
+            {
+              title: "Does the exported HTML include everything?",
+              body: "All layout rules, CSS animations, interactive menus, and Node FX behaviors are bundled cleanly."
+            }
+          ],
+          bgColor: "#ffffff",
+          color: "#0f172a",
+          borderColor: "#e2e8f0",
+          accentColor: "#2563eb",
+          fontSize: 14,
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          borderRadius: 10,
           shadow: true
         };
         break;
@@ -338,6 +472,151 @@
       merged.animation = Object.assign({}, base.animation, spec.animation || {}, overrides.animation);
     }
     return merged;
+  }
+
+  function normalizeNavbarItems(el) {
+    if (Array.isArray(el.menuItems) && el.menuItems.length) {
+      return el.menuItems;
+    }
+    return String(el.linksText || "Home, Features, Media, Contact")
+      .split(",")
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean)
+      .map(function (label) {
+        return { label: label, href: "#", submenu: [] };
+      });
+  }
+
+  function renderInteractiveInnerHtml(el) {
+    var Media = global.PageCraftMedia;
+    var radius = (el.borderRadius || 0) + "px";
+
+    if (el.type === "navbar") {
+      var items = normalizeNavbarItems(el);
+      var subBg = el.submenuBg || "#ffffff";
+      var subText = el.submenuText || "#0f172a";
+      var trig = el.triggerMode || "hover";
+
+      var linksHtml = items
+        .map(function (item) {
+          var subs = Array.isArray(item.submenu) ? item.submenu : [];
+          var caret = subs.length ? ' <span style="font-size:0.75em;opacity:0.75;">▾</span>' : "";
+          var subHtml = "";
+          if (subs.length) {
+            subHtml =
+              '<div class="pc-submenu-panel" style="background:' + subBg + ';color:' + subText + ';">' +
+                subs
+                  .map(function (sub) {
+                    return '<a class="pc-submenu-link" href="' + Media.escapeAttr(sub.href || "#") + '" style="color:' + subText + ';">' + Media.escapeHtml(sub.label) + "</a>";
+                  })
+                  .join("") +
+              "</div>";
+          }
+          return (
+            '<div class="pc-nav-item" data-trigger="' + Media.escapeAttr(trig) + '">' +
+              '<a class="pc-nav-link" href="' + Media.escapeAttr(item.href || "#") + '">' + Media.escapeHtml(item.label) + caret + "</a>" +
+              subHtml +
+            "</div>"
+          );
+        })
+        .join("");
+
+      return (
+        '<nav data-font-target="1" class="el-navbar-wrap" style="background:' + (el.bgColor || "#0f172a") + ';color:' + (el.color || "#f8fafc") +
+        ';font-size:' + (el.fontSize || 15) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';border-radius:' + radius + ';">' +
+          '<span class="el-navbar-brand">' + Media.escapeHtml(el.brandText || "Brand") + "</span>" +
+          '<div class="el-navbar-links">' + linksHtml + "</div>" +
+        "</nav>"
+      );
+    }
+
+    if (el.type === "dropdown") {
+      var ddItems = Array.isArray(el.items) ? el.items : [];
+      var ddSubBg = el.submenuBg || "#ffffff";
+      var ddSubText = el.submenuText || "#0f172a";
+      var ddList = ddItems
+        .map(function (it) {
+          return '<a class="pc-submenu-link" href="' + Media.escapeAttr(it.href || "#") + '" style="color:' + ddSubText + ';">' + Media.escapeHtml(it.label) + "</a>";
+        })
+        .join("");
+
+      return (
+        '<div class="pc-dropdown-wrap" data-trigger="' + Media.escapeAttr(el.triggerMode || "click") + '">' +
+          '<button type="button" data-font-target="1" class="pc-dropdown-trigger" style="background:' + (el.bgColor || "#ffffff") +
+          ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#cbd5e1") +
+          ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
+            '<span>' + Media.escapeHtml(el.label || "Menu") + "</span>" +
+            '<span style="font-size:0.8em;opacity:0.7;">▾</span>' +
+          "</button>" +
+          '<div class="pc-dropdown-menu" style="background:' + ddSubBg + ';color:' + ddSubText + ';">' + ddList + "</div>" +
+        "</div>"
+      );
+    }
+
+    if (el.type === "tabs") {
+      var tabList = Array.isArray(el.tabs) ? el.tabs : [];
+      var actIdx = Math.max(0, Math.min(tabList.length - 1, Number(el.activeIndex) || 0));
+      var accent = el.accentColor || "#2563eb";
+      var barHtml = tabList
+        .map(function (t, i) {
+          var active = i === actIdx;
+          return (
+            '<button type="button" class="pc-tab-btn' + (active ? " active" : "") + '" data-tab-idx="' + i + '" style="' +
+            (active ? "border-bottom-color:" + accent + ";color:" + accent + ";" : "") + '">' +
+              Media.escapeHtml(t.title || "Tab " + (i + 1)) +
+            "</button>"
+          );
+        })
+        .join("");
+      var panelsHtml = tabList
+        .map(function (t, i) {
+          var active = i === actIdx;
+          return (
+            '<div class="pc-tab-panel' + (active ? " active" : "") + '" data-tab-panel="' + i + '">' +
+              Media.escapeHtml(t.body || "") +
+            "</div>"
+          );
+        })
+        .join("");
+
+      return (
+        '<div data-font-target="1" class="pc-tabs-wrap" data-accent="' + Media.escapeAttr(accent) + '" style="background:' + (el.bgColor || "#ffffff") +
+        ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#e2e8f0") +
+        ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
+          '<div class="pc-tabs-bar">' + barHtml + "</div>" +
+          '<div class="pc-tabs-panels">' + panelsHtml + "</div>" +
+        "</div>"
+      );
+    }
+
+    if (el.type === "accordion") {
+      var accItems = Array.isArray(el.items) ? el.items : [];
+      var openIdx = el.openIndex != null ? Number(el.openIndex) : 0;
+      var accHtml = accItems
+        .map(function (it, i) {
+          var isOpen = i === openIdx;
+          return (
+            '<div class="pc-acc-item' + (isOpen ? " open" : "") + '">' +
+              '<button type="button" class="pc-acc-trigger">' +
+                '<span>' + Media.escapeHtml(it.title || "Question") + "</span>" +
+                '<span class="pc-acc-chevron">▾</span>' +
+              "</button>" +
+              '<div class="pc-acc-body">' + Media.escapeHtml(it.body || "") + "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      return (
+        '<div data-font-target="1" class="pc-accordion-wrap" style="background:' + (el.bgColor || "#ffffff") +
+        ';color:' + (el.color || "#0f172a") + ';border:1px solid ' + (el.borderColor || "#e2e8f0") +
+        ';border-radius:' + radius + ';font-size:' + (el.fontSize || 14) + 'px;font-family:' + Media.escapeAttr(el.fontFamily || "sans-serif") + ';">' +
+          accHtml +
+        "</div>"
+      );
+    }
+
+    return "";
   }
 
   function anim(name, delay, duration, iteration, hoverEffect, easing) {
@@ -874,6 +1153,84 @@
         ]
       },
       {
+        id: "corporate-interactive",
+        badge: "Clean Pro",
+        name: "Clean SaaS + Interactive Menus",
+        description: "Crisp professional layout with Navbar submenus, Tabs, Accordion FAQ, and media.",
+        page: {
+          title: "Northstar Cloud — Platform Overview",
+          width: 1120,
+          height: 920,
+          background: "#f8fafc"
+        },
+        elements: [
+          createDefaultElement("navbar", 48, 24, {
+            width: 1024,
+            height: 64,
+            brandText: "Northstar",
+            bgColor: "#ffffff",
+            color: "#0f172a",
+            submenuBg: "#ffffff",
+            submenuText: "#0f172a",
+            accentColor: "#2563eb",
+            borderRadius: 10
+          }),
+          createDefaultElement("heading", 56, 128, {
+            width: 560,
+            height: 104,
+            text: "Modern Digital Experiences, Built Cleanly",
+            fontSize: 40,
+            color: "#0f172a",
+            animation: anim("slideUp", 0.05, 0.6)
+          }),
+          createDefaultElement("text", 56, 244, {
+            width: 520,
+            height: 82,
+            text: "A structured corporate layout featuring interactive dropdown submenus, tabbed content panels, expandable FAQ items, and rich media.",
+            fontSize: 16,
+            color: "#475569",
+            animation: anim("fadeIn", 0.14, 0.65)
+          }),
+          createDefaultElement("button", 56, 344, {
+            width: 176,
+            height: 46,
+            text: "Request Demo",
+            bgColor: "#2563eb",
+            borderRadius: 8,
+            animation: anim("fadeIn", 0.2, 0.6, "1", "lift")
+          }),
+          createDefaultElement("dropdown", 250, 344, {
+            width: 210,
+            height: 46,
+            label: "Explore Solutions",
+            bgColor: "#ffffff",
+            color: "#0f172a"
+          }),
+          createDefaultElement("image", 624, 124, {
+            width: 448,
+            height: 274,
+            src: Media.PRESET_IMAGES[1].src,
+            alt: "Platform overview",
+            borderRadius: 12,
+            animation: anim("zoomIn", 0.12, 0.7)
+          }),
+          createDefaultElement("divider", 56, 444, {
+            width: 1016,
+            lineColor: "#e2e8f0"
+          }),
+          createDefaultElement("tabs", 56, 488, {
+            width: 492,
+            height: 260,
+            animation: anim("slideUp", 0.2, 0.65)
+          }),
+          createDefaultElement("accordion", 580, 488, {
+            width: 492,
+            height: 260,
+            animation: anim("slideUp", 0.28, 0.65)
+          })
+        ]
+      },
+      {
         id: "link-in-bio",
         badge: "Mobile First",
         name: "Creator Link-in-Bio Card",
@@ -949,9 +1306,47 @@
     ];
   }
 
+  function getButtonAppearance(el) {
+    var variant = el.buttonVariant || "solid";
+    var fill = el.bgColor || "#4f46e5";
+    var fg = el.color || "#ffffff";
+    var bw = el.borderWidth != null ? Number(el.borderWidth) : 0;
+    var bc = el.borderColor && el.borderColor !== "transparent" ? el.borderColor : fill;
+    var rad = variant === "pill" ? 999 : (el.borderRadius != null ? el.borderRadius : 10);
+
+    if (variant === "outline") {
+      return {
+        background: "transparent",
+        color: fg === "#ffffff" ? fill : fg,
+        border: Math.max(2, bw || 2) + "px solid " + bc,
+        borderRadius: rad,
+        letterSpacing: (el.letterSpacing || 0) + "px"
+      };
+    }
+    if (variant === "soft") {
+      return {
+        background: fill === "#0f172a" ? "#e2e8f0" : (fill + (fill.length === 7 ? "22" : "")),
+        color: fg === "#ffffff" ? fill : fg,
+        border: bw > 0 ? bw + "px " + (el.borderStyle || "solid") + " " + bc : "1px solid transparent",
+        borderRadius: rad,
+        letterSpacing: (el.letterSpacing || 0) + "px"
+      };
+    }
+    return {
+      background: fill,
+      color: fg,
+      border: bw > 0 ? bw + "px " + (el.borderStyle || "solid") + " " + bc : "none",
+      borderRadius: rad,
+      letterSpacing: (el.letterSpacing || 0) + "px"
+    };
+  }
+
   global.PageCraftCatalog = {
     COMPONENT_CATALOG: COMPONENT_CATALOG,
     createDefaultElement: createDefaultElement,
+    normalizeNavbarItems: normalizeNavbarItems,
+    renderInteractiveInnerHtml: renderInteractiveInnerHtml,
+    getButtonAppearance: getButtonAppearance,
     buildStarterTemplates: buildStarterTemplates
   };
 })(window);

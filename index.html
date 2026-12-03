@@ -30,6 +30,25 @@
         </div>
         <div class="divider-v"></div>
         <input id="page-title-input" class="page-title-input" type="text" value="Untitled Webpage" aria-label="Webpage title" title="Edit exported webpage title" />
+        <div class="divider-v"></div>
+        <div id="workspace-mode-tabs" class="segmented-control mode-switcher" role="tablist" aria-label="Workspace mode">
+          <button type="button" class="seg-btn active" data-workspace-mode="design" role="tab" aria-selected="true" title="Visual Design Canvas">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 9h18M9 21V9"></path>
+            </svg>
+            <span>Design</span>
+          </button>
+          <button type="button" class="seg-btn" data-workspace-mode="nodes" role="tab" aria-selected="false" title="ComfyUI-style Node FX &amp; Logic Graph (No-Code CSS &amp; JS)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="12" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M8.8 7.2C12 9 12 11 15 12M8.8 16.8C12 15 12 13 15 12"></path>
+            </svg>
+            <span>Node FX</span>
+          </button>
+        </div>
       </div>
 
       <div class="topbar-center">
@@ -136,8 +155,8 @@
       </div>
     </header>
 
-    <!-- Main Studio Layout -->
-    <div class="studio-body">
+    <!-- Main Studio Layout (Design Canvas) -->
+    <div id="design-editor-view" class="studio-body">
       <!-- Left Component Sidebar -->
       <aside id="sidebar" class="sidebar" aria-label="Builder sidebar">
         <div class="sidebar-tabs" role="tablist">
@@ -232,6 +251,24 @@
               </label>
               <button id="btn-auto-align-now" type="button" class="btn btn-secondary btn-sm" style="margin-top: 6px;">Reflow &amp; Align Layout Now</button>
             </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Typography &amp; Outer Backdrop</label>
+              <label class="mini-field">
+                <span>Default Page Font</span>
+                <select id="page-font-family" class="form-select"></select>
+              </label>
+              <label class="mini-field">
+                <span>Export Outer Backdrop</span>
+                <select id="page-stage-bg" class="form-select">
+                  <option value="#0f172a">Midnight Navy (#0f172a)</option>
+                  <option value="#f1f5f9">Clean Light Gray (#f1f5f9)</option>
+                  <option value="#ffffff">Pure White (#ffffff)</option>
+                  <option value="#090d16">Deep Obsidian (#090d16)</option>
+                  <option value="#fafaf9">Warm Paper (#fafaf9)</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
       </aside>
@@ -285,6 +322,120 @@
         </div>
       </main>
     </div>
+
+    <!-- ComfyUI-Style Node FX & JS Logic Editor -->
+    <div id="node-editor-view" class="node-editor-view hidden">
+      <aside id="node-sidebar" class="node-sidebar" aria-label="Node library">
+        <div class="ne-sidebar-header">
+          <strong>Node Library</strong>
+          <span class="badge">No-Code CSS &amp; JS</span>
+        </div>
+        <div class="search-box" style="margin-bottom: 10px;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="node-search" type="search" placeholder="Search CSS or JS nodes..." aria-label="Search nodes" />
+        </div>
+
+        <div class="ne-recipes-box">
+          <div class="ne-cat-title"><span>1-Click Professional Recipes</span></div>
+          <div class="ne-recipes-grid">
+            <button type="button" class="ne-recipe-btn" data-node-recipe="elevated_cards">🏢 Elevated Cards + Hover</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="navbar_fx">🧭 Navbar Submenu + Accent</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="btn_audio">🔊 Button Plays Media + Toast</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="image_frame">🖼️ Crisp Frame &amp; Shadow Images</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="hero_motion">✨ Hero Gradient + Entrance FX</button>
+            <button type="button" class="ne-recipe-btn" data-node-recipe="theme_toggle">🌓 Click Button Flips Card Theme</button>
+          </div>
+        </div>
+
+        <div id="node-palette-list" class="ne-palette-list"></div>
+      </aside>
+
+      <section id="node-graph-stage" class="node-graph-stage" aria-label="Node graph canvas">
+        <div id="node-graph-world" class="node-graph-world">
+          <svg id="node-wires-svg" class="node-wires-svg" aria-hidden="true"></svg>
+          <div id="node-cards-layer" class="node-cards-layer"></div>
+        </div>
+
+        <div class="ne-guide-bar" aria-label="Workflow guide">
+          <span class="ne-guide-step"><i style="background:#818cf8;"></i> CSS FX</span>
+          <span class="ne-guide-arrow">→</span>
+          <span class="ne-guide-step"><i style="background:#db2777;"></i> Target</span>
+          <span class="ne-guide-sep">|</span>
+          <span class="ne-guide-step"><i style="background:#f59e0b;"></i> Trigger</span>
+          <span class="ne-guide-arrow">→</span>
+          <span class="ne-guide-step"><i style="background:#34d399;"></i> Action</span>
+          <span class="ne-guide-arrow">→</span>
+          <span class="ne-guide-step"><i style="background:#db2777;"></i> Target</span>
+          <span class="ne-guide-hint">Drag or click ports to connect</span>
+        </div>
+
+        <div id="node-empty-hint" class="ne-empty-hint">
+          <h3>No-Code CSS &amp; Interactive JS Node Graph</h3>
+          <p>Click or drag nodes from the left—or <strong>right-click anywhere here</strong> to add nodes. Wire <strong>CSS Effects</strong> and <strong>JS Triggers → Actions</strong> into any <strong>Element</strong> or <strong>Tag Target</strong> and watch the Live Preview update instantly.</p>
+        </div>
+
+        <div class="ne-top-hud">
+          <div class="zoom-group">
+            <button id="node-zoom-out" type="button" class="icon-btn" title="Zoom Out">−</button>
+            <button id="node-zoom-fit" type="button" class="zoom-label" title="Fit Graph to View"><span id="node-zoom-label">100%</span></button>
+            <button id="node-zoom-in" type="button" class="icon-btn" title="Zoom In">+</button>
+          </div>
+          <button id="node-toggle-preview" type="button" class="tool-pill active" title="Show or hide live webpage preview beside the node graph">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Live Preview</span>
+          </button>
+          <button id="node-clear-graph" type="button" class="btn btn-secondary btn-sm">Clear</button>
+          <button id="node-apply-preview" type="button" class="btn btn-primary btn-sm">Full Preview</button>
+        </div>
+
+        <div id="node-status-badge" class="ne-status-badge">0 nodes • 0 wires</div>
+      </section>
+
+      <!-- Live Interactive Preview Split Pane -->
+      <aside id="node-live-preview-pane" class="node-live-preview-pane" aria-label="Live node preview">
+        <div class="nlp-header">
+          <div class="nlp-title">
+            <span class="nlp-dot"></span>
+            <strong>Live Interactive Preview</strong>
+          </div>
+          <div class="nlp-controls">
+            <div id="node-preview-vp" class="segmented-control">
+              <button type="button" class="seg-btn active" data-nlp-vp="desktop">PC</button>
+              <button type="button" class="seg-btn" data-nlp-vp="mobile">Mobile</button>
+            </div>
+            <select id="node-preview-zoom" class="nlp-zoom-select" title="Preview zoom level" aria-label="Preview zoom level">
+              <option value="fit" selected>Fit</option>
+              <option value="0.5">50%</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+            </select>
+            <button id="node-preview-wide" type="button" class="icon-btn" title="Expand / Shrink Preview Panel">⇄</button>
+            <button id="node-preview-replay" type="button" class="icon-btn" title="Replay animations &amp; On-Load JS">↻</button>
+            <button id="node-preview-close" type="button" class="icon-btn" title="Hide Live Preview">✕</button>
+          </div>
+        </div>
+        <div id="node-live-stage" class="nlp-stage">
+          <div class="nlp-browser-bar">
+            <span class="nlp-dots"><i></i><i></i><i></i></span>
+            <span id="node-live-url" class="nlp-url">preview.local/page</span>
+            <span id="node-live-stats" class="nlp-stats">0 elements</span>
+          </div>
+          <div id="node-live-scroll" class="nlp-scroll">
+            <div id="node-live-scale-wrap" class="nlp-scale-wrap">
+              <div id="node-live-canvas" class="nlp-canvas pc-export-page"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="node-graph-menu" class="context-menu hidden" role="menu" aria-label="Node graph menu"></div>
+    </div>
   </div>
 
   <!-- Custom Right-Click Context Menu -->
@@ -316,9 +467,11 @@
   <!-- Scripts -->
   <script src="js/media-utils.js" defer></script>
   <script src="js/layout-anim.js" defer></script>
+  <script src="js/node-compiler.js" defer></script>
   <script src="js/templates.js" defer></script>
   <script src="js/exporter.js" defer></script>
   <script src="js/context-menu.js" defer></script>
+  <script src="js/node-editor.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

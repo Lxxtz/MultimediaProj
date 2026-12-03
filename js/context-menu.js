@@ -242,7 +242,7 @@
     fontBlock.className = "ctx-control-block";
     var select = document.createElement("select");
     select.className = "ctx-select";
-    var fonts = [
+    var fonts = Media.CURATED_FONTS || [
       { label: "Modern Sans", value: "system-ui, -apple-system, sans-serif" },
       { label: "Editorial Serif (Georgia)", value: "Georgia, serif" },
       { label: "Monospace (Code)", value: '"Cascadia Code", Consolas, monospace' },
@@ -264,6 +264,12 @@
 
     addSlider(menu, "Font Size", 11, 76, 1, el.fontSize || 16, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
+    });
+    addSlider(menu, "Letter Spacing", -2, 12, 0.5, el.letterSpacing || 0, "px", function (v) {
+      App.updateElementProps(el.id, { letterSpacing: v }, { inPlace: true });
+    });
+    addSlider(menu, "Line Height", 1.0, 2.4, 0.05, el.lineHeight != null ? el.lineHeight : (el.type === "quote" ? 1.45 : 1.4), "", function (v) {
+      App.updateElementProps(el.id, { lineHeight: v }, { inPlace: true });
     });
 
     // Style & Alignment quick buttons
@@ -344,6 +350,18 @@
     addColorControl(menu, "Background", el.bgColor, ["#ffffff", "#f1f5f9", "#fef3c7", "#0f172a", "#4f46e5"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     }, true);
+
+    if (el.type === "heading" || el.type === "text") {
+      addToggleGrid(menu, [
+        {
+          label: "Text Shadow",
+          active: Boolean(el.textShadow),
+          onToggle: function (v) {
+            App.updateElementProps(el.id, { textShadow: v }, { inPlace: true, recordHistory: true });
+          }
+        }
+      ]);
+    }
   }
 
   function appendImageControls(menu, el) {
@@ -395,8 +413,27 @@
       App.resetImageOriginalAspect(el.id);
     });
 
+    addSectionLabel(menu, "Filter Presets");
+    var presets = Media.IMAGE_FILTER_PRESETS || [];
+    if (presets.length) {
+      var presetGrid = document.createElement("div");
+      presetGrid.className = "ctx-toggle-grid";
+      presets.forEach(function (pr) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ctx-toggle-chip";
+        b.textContent = pr.label;
+        b.addEventListener("click", function () {
+          App.updateElementProps(el.id, { filters: Object.assign({}, pr.filters) }, { inPlace: true, recordHistory: true });
+          App.showToast("Applied " + pr.label + " filter preset");
+        });
+        presetGrid.appendChild(b);
+      });
+      menu.appendChild(presetGrid);
+    }
+
     addSectionLabel(menu, "Image Filters");
-    var f = el.filters || { brightness: 100, contrast: 100, saturate: 100, blur: 0, grayscale: 0, sepia: 0 };
+    var f = el.filters || { brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0, grayscale: 0, sepia: 0 };
 
     addSlider(menu, "Brightness", 40, 180, 2, f.brightness != null ? f.brightness : 100, "%", function (v) {
       App.updateElementProps(el.id, { filters: { brightness: v } }, { inPlace: true });
@@ -406,6 +443,9 @@
     });
     addSlider(menu, "Saturation", 0, 200, 5, f.saturate != null ? f.saturate : 100, "%", function (v) {
       App.updateElementProps(el.id, { filters: { saturate: v } }, { inPlace: true });
+    });
+    addSlider(menu, "Hue Rotate", 0, 360, 5, f.hueRotate || 0, "°", function (v) {
+      App.updateElementProps(el.id, { filters: { hueRotate: v } }, { inPlace: true });
     });
     addSlider(menu, "Blur", 0, 14, 0.5, f.blur || 0, "px", function (v) {
       App.updateElementProps(el.id, { filters: { blur: v } }, { inPlace: true });
@@ -431,7 +471,7 @@
     addItem(menu, "Reset All Image Filters", "", function () {
       App.updateElementProps(
         el.id,
-        { filters: { brightness: 100, contrast: 100, saturate: 100, blur: 0, grayscale: 0, sepia: 0 } },
+        { filters: { brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0, grayscale: 0, sepia: 0 } },
         { inPlace: true, recordHistory: true }
       );
     });
@@ -619,13 +659,29 @@
     addItem(menu, "Edit Label Inline", "", function () {
       App.beginInlineEdit(el.id);
     });
+    addSegmented(
+      menu,
+      [
+        { label: "Solid", value: "solid" },
+        { label: "Outline", value: "outline" },
+        { label: "Soft", value: "soft" },
+        { label: "Pill", value: "pill" }
+      ],
+      el.buttonVariant || "solid",
+      function (val) {
+        App.updateElementProps(el.id, { buttonVariant: val }, { inPlace: true, recordHistory: true });
+      }
+    );
     addSlider(menu, "Font Size", 12, 28, 1, el.fontSize || 15, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
+    });
+    addSlider(menu, "Letter Spacing", -1, 8, 0.5, el.letterSpacing || 0, "px", function (v) {
+      App.updateElementProps(el.id, { letterSpacing: v }, { inPlace: true });
     });
     addColorControl(menu, "Button Fill", el.bgColor, ["#4f46e5", "#0f172a", "#ec4899", "#10b981", "#f97316"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     });
-    addColorControl(menu, "Label Color", el.color, ["#ffffff", "#0f172a", "#fef08a"], function (c) {
+    addColorControl(menu, "Label Color", el.color, ["#ffffff", "#0f172a", "#fef08a", "#4f46e5"], function (c) {
       App.updateElementProps(el.id, { color: c }, { inPlace: true });
     });
   }
@@ -700,18 +756,77 @@
 
   function appendNavbarControls(menu, el) {
     var App = global.PageCraftApp;
-    addSectionLabel(menu, "Navbar Properties");
-    addItem(menu, "Edit Brand & Menu Links...", "", function () {
+    addSectionLabel(menu, "Navbar & Submenus");
+    addItem(menu, "Edit Brand, Links & Submenus...", "", function () {
       App.openElementEditorModal(el);
     });
+    addSegmented(
+      menu,
+      [
+        { label: "Hover Open", value: "hover" },
+        { label: "Click Open", value: "click" }
+      ],
+      el.triggerMode || "hover",
+      function (val) {
+        App.updateElementProps(el.id, { triggerMode: val }, { recordHistory: true });
+      }
+    );
     addSlider(menu, "Font Size", 12, 24, 1, el.fontSize || 15, "px", function (v) {
       App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
     });
-    addColorControl(menu, "Bar Background", el.bgColor, ["#0f172a", "#1e293b", "#4f46e5", "#ffffff"], function (c) {
+    addColorControl(menu, "Bar Background", el.bgColor, ["#0f172a", "#1e293b", "#2563eb", "#ffffff"], function (c) {
       App.updateElementProps(el.id, { bgColor: c }, { inPlace: true });
     });
     addColorControl(menu, "Text Color", el.color, ["#f8fafc", "#0f172a", "#cbd5e1"], function (c) {
       App.updateElementProps(el.id, { color: c }, { inPlace: true });
+    });
+    addColorControl(menu, "Submenu Fill", el.submenuBg, ["#ffffff", "#f8fafc", "#1e293b", "#0f172a"], function (c) {
+      var txt = c === "#1e293b" || c === "#0f172a" ? "#f8fafc" : "#0f172a";
+      App.updateElementProps(el.id, { submenuBg: c, submenuText: txt }, { inPlace: true });
+    });
+  }
+
+  function appendDropdownControls(menu, el) {
+    var App = global.PageCraftApp;
+    addSectionLabel(menu, "Dropdown Menu");
+    addItem(menu, "Edit Label & Menu Items...", "", function () {
+      App.openElementEditorModal(el);
+    });
+    addSegmented(
+      menu,
+      [
+        { label: "Click Open", value: "click" },
+        { label: "Hover Open", value: "hover" }
+      ],
+      el.triggerMode || "click",
+      function (val) {
+        App.updateElementProps(el.id, { triggerMode: val }, { recordHistory: true });
+      }
+    );
+    addSlider(menu, "Font Size", 12, 22, 1, el.fontSize || 14, "px", function (v) {
+      App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
+    });
+    addColorControl(menu, "Button Background", el.bgColor, ["#ffffff", "#f8fafc", "#0f172a", "#2563eb"], function (c) {
+      var txt = c === "#0f172a" || c === "#2563eb" ? "#ffffff" : "#0f172a";
+      App.updateElementProps(el.id, { bgColor: c, color: txt }, { inPlace: true });
+    });
+  }
+
+  function appendTabsOrAccordionControls(menu, el) {
+    var App = global.PageCraftApp;
+    addSectionLabel(menu, el.type === "tabs" ? "Interactive Tabs" : "Accordion / FAQ");
+    addItem(menu, el.type === "tabs" ? "Edit Tabs & Content..." : "Edit Questions & Answers...", "", function () {
+      App.openElementEditorModal(el);
+    });
+    addSlider(menu, "Font Size", 12, 22, 1, el.fontSize || 14, "px", function (v) {
+      App.updateElementProps(el.id, { fontSize: v }, { inPlace: true });
+    });
+    addColorControl(menu, "Card Background", el.bgColor, ["#ffffff", "#f8fafc", "#1e293b", "#0f172a"], function (c) {
+      var txt = c === "#1e293b" || c === "#0f172a" ? "#f8fafc" : "#0f172a";
+      App.updateElementProps(el.id, { bgColor: c, color: txt }, { inPlace: true });
+    });
+    addColorControl(menu, "Accent Color", el.accentColor, ["#2563eb", "#4f46e5", "#059669", "#dc2626"], function (c) {
+      App.updateElementProps(el.id, { accentColor: c }, { inPlace: true });
     });
   }
 
@@ -813,7 +928,7 @@
 
     animSelect.addEventListener("change", function () {
       var val = animSelect.value;
-      var nextIter = (val === "pulse" || val === "float" || val === "wiggle" || val === "spinSlow") ? "infinite" : "1";
+      var nextIter = (val === "pulse" || val === "float" || val === "wiggle" || val === "spinSlow" || val === "heartbeat") ? "infinite" : "1";
       App.updateElementProps(el.id, { animation: { name: val, iteration: nextIter } }, { inPlace: true, recordHistory: true });
       App.replayAnimations(el.id);
       renderAnimDetails(el.animation);
@@ -862,6 +977,10 @@
       appendEmbedControls(menu, el);
     } else if (el.type === "navbar") {
       appendNavbarControls(menu, el);
+    } else if (el.type === "dropdown") {
+      appendDropdownControls(menu, el);
+    } else if (el.type === "tabs" || el.type === "accordion") {
+      appendTabsOrAccordionControls(menu, el);
     }
 
     addSep(menu);
@@ -874,12 +993,58 @@
         App.updateElementProps(el.id, { borderRadius: v }, { inPlace: true });
       });
     }
+    var curShadow = el.shadow === true ? "medium" : (el.shadow || "none");
+    addSegmented(
+      menu,
+      [
+        { label: "No Shd", value: "none" },
+        { label: "Soft", value: "soft" },
+        { label: "Med", value: "medium" },
+        { label: "Deep", value: "deep" },
+        { label: "Glow", value: "glow" }
+      ],
+      curShadow,
+      function (val) {
+        App.updateElementProps(el.id, { shadow: val === "none" ? false : val }, { inPlace: true, recordHistory: true });
+      }
+    );
+    if (el.type !== "shape" && el.type !== "divider") {
+      addSlider(menu, "Outer Border", 0, 10, 1, el.borderWidth || 0, "px", function (v) {
+        App.updateElementProps(el.id, { borderWidth: v }, { inPlace: true });
+      });
+      addColorControl(menu, "Border Color", el.borderColor || "#cbd5e1", ["#cbd5e1", "#0f172a", "#4f46e5", "#ec4899", "#10b981"], function (c) {
+        App.updateElementProps(el.id, { borderColor: c }, { inPlace: true });
+      });
+    }
+    var fxBlock = document.createElement("div");
+    fxBlock.className = "ctx-control-block";
+    var blendSel = document.createElement("select");
+    blendSel.className = "ctx-select";
+    [
+      { label: "Blend: Normal", value: "normal" },
+      { label: "Blend: Multiply", value: "multiply" },
+      { label: "Blend: Screen", value: "screen" },
+      { label: "Blend: Overlay", value: "overlay" },
+      { label: "Blend: Darken", value: "darken" }
+    ].forEach(function (bm) {
+      var o = document.createElement("option");
+      o.value = bm.value;
+      o.textContent = bm.label;
+      if ((el.mixBlendMode || "normal") === bm.value) o.selected = true;
+      blendSel.appendChild(o);
+    });
+    blendSel.addEventListener("change", function () {
+      App.updateElementProps(el.id, { mixBlendMode: blendSel.value }, { inPlace: true, recordHistory: true });
+    });
+    fxBlock.appendChild(blendSel);
+    menu.appendChild(fxBlock);
+
     addToggleGrid(menu, [
       {
-        label: "Drop Shadow",
-        active: Boolean(el.shadow),
+        label: "Pointer Cursor",
+        active: el.cursor === "pointer",
         onToggle: function (v) {
-          App.updateElementProps(el.id, { shadow: v }, { inPlace: true, recordHistory: true });
+          App.updateElementProps(el.id, { cursor: v ? "pointer" : "auto" }, { inPlace: true, recordHistory: true });
         }
       },
       {
@@ -899,6 +1064,9 @@
 
     addSep(menu);
     appendAnimationControls(menu, el);
+    addItem(menu, "⚡ Customize in Node FX Graph...", "", function () {
+      App.openInNodeFx(el.id);
+    });
 
     addSep(menu);
     addSectionLabel(menu, "Layer & Alignment");

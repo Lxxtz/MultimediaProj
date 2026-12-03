@@ -4,13 +4,17 @@
   var ANIMATION_PRESETS = [
     { value: "none", label: "None" },
     { value: "fadeIn", label: "Fade In" },
+    { value: "blurIn", label: "Crisp Focus In" },
     { value: "slideUp", label: "Slide Up" },
     { value: "slideDown", label: "Slide Down" },
     { value: "slideLeft", label: "Slide From Left" },
     { value: "slideRight", label: "Slide From Right" },
     { value: "zoomIn", label: "Zoom In" },
+    { value: "popUp", label: "Pop Up" },
     { value: "bounceIn", label: "Bounce In" },
     { value: "flipIn", label: "Flip In" },
+    { value: "swing", label: "Swing In" },
+    { value: "heartbeat", label: "Heartbeat (Loopable)" },
     { value: "pulse", label: "Pulse (Loopable)" },
     { value: "float", label: "Gentle Float (Loopable)" },
     { value: "wiggle", label: "Wiggle (Loopable)" },
@@ -28,8 +32,10 @@
   var HOVER_PRESETS = [
     { value: "none", label: "None" },
     { value: "lift", label: "Lift Up" },
+    { value: "floatStrong", label: "High Lift + Shadow" },
     { value: "grow", label: "Scale Grow" },
     { value: "glow", label: "Soft Glow" },
+    { value: "outlineAccent", label: "Accent Ring" },
     { value: "tilt", label: "Playful Tilt" },
     { value: "dim", label: "Subtle Dim" }
   ];
@@ -37,23 +43,63 @@
   function getAnimationsCss() {
     return [
       "@keyframes pc-fadeIn { from { opacity: 0; } to { opacity: 1; } }",
+      "@keyframes pc-blurIn { from { opacity: 0; transform: scale(0.96); filter: blur(4px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }",
       "@keyframes pc-slideUp { from { opacity: 0; transform: translate3d(0, 32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }",
       "@keyframes pc-slideDown { from { opacity: 0; transform: translate3d(0, -32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }",
       "@keyframes pc-slideLeft { from { opacity: 0; transform: translate3d(-40px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }",
       "@keyframes pc-slideRight { from { opacity: 0; transform: translate3d(40px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }",
       "@keyframes pc-zoomIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }",
+      "@keyframes pc-popUp { from { opacity: 0; transform: translateY(18px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }",
       "@keyframes pc-bounceIn { 0% { opacity: 0; transform: scale(0.65); } 60% { opacity: 1; transform: scale(1.06); } 82% { transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }",
       "@keyframes pc-flipIn { from { opacity: 0; transform: perspective(600px) rotateX(28deg) translateY(12px); } to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); } }",
+      "@keyframes pc-swing { 0% { opacity: 0; transform: rotate(-6deg); } 50% { opacity: 1; transform: rotate(3deg); } 100% { opacity: 1; transform: rotate(0deg); } }",
+      "@keyframes pc-heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.06); } 28% { transform: scale(1); } 42% { transform: scale(1.05); } 70% { transform: scale(1); } }",
       "@keyframes pc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }",
       "@keyframes pc-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }",
       "@keyframes pc-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }",
       "@keyframes pc-spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }",
       ".pc-anim-target { transition: transform 0.24s ease, filter 0.24s ease, box-shadow 0.24s ease; }",
       ".pc-hover-lift:hover .pc-anim-target { transform: translateY(-5px); filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.22)); }",
+      ".pc-hover-floatStrong:hover .pc-anim-target { transform: translateY(-9px); filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.3)); }",
       ".pc-hover-grow:hover .pc-anim-target { transform: scale(1.04); }",
       ".pc-hover-glow:hover .pc-anim-target { filter: drop-shadow(0 0 16px rgba(99, 102, 241, 0.55)); }",
+      ".pc-hover-outlineAccent:hover .pc-anim-target { box-shadow: 0 0 0 3px #4f46e5; }",
       ".pc-hover-tilt:hover .pc-anim-target { transform: rotate(-2deg) scale(1.02); }",
       ".pc-hover-dim:hover .pc-anim-target { filter: brightness(0.86); }"
+    ].join("\n");
+  }
+
+  function getInteractiveWidgetCss() {
+    return [
+      "[data-type='navbar'], [data-type='dropdown'], [data-pc-type='navbar'], [data-pc-type='dropdown'] { overflow: visible !important; }",
+      "[data-type='navbar'] .element-inner, [data-type='dropdown'] .element-inner, [data-pc-type='navbar'] .pc-anim-target, [data-pc-type='dropdown'] .pc-anim-target { overflow: visible !important; }",
+      ".pc-menu-elevated { z-index: 95 !important; }",
+      ".pc-nav-item { position: relative; display: inline-flex; align-items: center; }",
+      ".pc-nav-link { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background 0.15s ease; }",
+      ".pc-nav-link:hover { background: rgba(148, 163, 184, 0.16); }",
+      ".pc-submenu-panel, .pc-dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 192px; padding: 6px; border-radius: 8px; border: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.15); z-index: 250; flex-direction: column; gap: 2px; }",
+      ".pc-nav-item.open > .pc-submenu-panel, .pc-dropdown-wrap.open > .pc-dropdown-menu { display: flex; }",
+      ".preview-mode .pc-nav-item[data-trigger='hover']:hover > .pc-submenu-panel, .pc-export-page .pc-nav-item[data-trigger='hover']:hover > .pc-submenu-panel { display: flex; }",
+      ".preview-mode .pc-dropdown-wrap[data-trigger='hover']:hover > .pc-dropdown-menu, .pc-export-page .pc-dropdown-wrap[data-trigger='hover']:hover > .pc-dropdown-menu { display: flex; }",
+      ".pc-submenu-link { display: block; padding: 7px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; transition: background 0.12s ease; white-space: nowrap; }",
+      ".pc-submenu-link:hover { background: rgba(37, 99, 235, 0.1); }",
+      ".pc-dropdown-wrap { position: relative; width: 100%; height: 100%; }",
+      ".pc-dropdown-trigger { width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; font-weight: 600; cursor: pointer; box-sizing: border-box; }",
+      ".pc-tabs-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }",
+      ".pc-tabs-bar { display: flex; border-bottom: 1px solid rgba(148, 163, 184, 0.28); padding: 0 10px; gap: 4px; flex-shrink: 0; }",
+      ".pc-tab-btn { border: none; background: transparent; color: inherit; opacity: 0.7; padding: 11px 12px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s ease; }",
+      ".pc-tab-btn.active { opacity: 1; }",
+      ".pc-tabs-panels { flex: 1; padding: 14px 16px; overflow-y: auto; }",
+      ".pc-tab-panel { display: none; line-height: 1.55; }",
+      ".pc-tab-panel.active { display: block; }",
+      ".pc-accordion-wrap { width: 100%; height: 100%; overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; }",
+      ".pc-acc-item { border-bottom: 1px solid rgba(148, 163, 184, 0.25); }",
+      ".pc-acc-item:last-child { border-bottom: none; }",
+      ".pc-acc-trigger { width: 100%; border: none; background: transparent; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; text-align: left; font-weight: 600; font-size: inherit; cursor: pointer; }",
+      ".pc-acc-chevron { transition: transform 0.16s ease; font-size: 11px; opacity: 0.7; }",
+      ".pc-acc-item.open .pc-acc-chevron { transform: rotate(180deg); }",
+      ".pc-acc-body { display: none; padding: 0 16px 13px; line-height: 1.5; opacity: 0.82; font-size: 0.93em; }",
+      ".pc-acc-item.open .pc-acc-body { display: block; }"
     ].join("\n");
   }
 
@@ -101,6 +147,10 @@
         return 170;
       case "navbar":
         return 280;
+      case "tabs":
+      case "accordion":
+        return 240;
+      case "dropdown":
       case "button":
         return 110;
       default:
@@ -452,8 +502,27 @@
       el.y = topY;
       el.width = toWidth - 24;
       el.fontSize = Math.max(12, Math.min(el.fontSize || 15, 14));
-      var linkCount = String(el.linksText || "").split(",").filter(Boolean).length;
+      var linkCount = Array.isArray(el.menuItems)
+        ? el.menuItems.length
+        : String(el.linksText || "").split(",").filter(Boolean).length;
       el.height = linkCount > 3 ? 72 : 58;
+      return;
+    }
+
+    if (el.type === "dropdown") {
+      var ddW = Math.min(innerW, Math.max(origW, 190));
+      el.width = Math.round(ddW);
+      el.height = Math.max(42, Math.min(origH, 52));
+      el.x = leftPad;
+      el.y = topY;
+      return;
+    }
+
+    if (el.type === "tabs" || el.type === "accordion") {
+      el.x = leftPad;
+      el.y = topY;
+      el.width = innerW;
+      el.height = Math.max(origH, 230);
       return;
     }
 
@@ -539,13 +608,117 @@
     return "(" + createResponsiveReflowEngine.toString() + ")()";
   }
 
+  function createInteractiveWidgetRunner() {
+    function attachInteractiveWidgets(scopeEl) {
+      if (!scopeEl) return function () {};
+      var cleanups = [];
+
+      function closeAllMenus(exceptNode) {
+        scopeEl.querySelectorAll(".pc-nav-item.open, .pc-dropdown-wrap.open").forEach(function (n) {
+          if (n !== exceptNode) {
+            n.classList.remove("open");
+            var host = n.closest("[data-id], [data-pc-id]");
+            if (host) host.classList.remove("pc-menu-elevated");
+          }
+        });
+      }
+
+      function onScopeClick(e) {
+        // Navbar submenu click/toggle
+        var navLink = e.target.closest(".pc-nav-link");
+        if (navLink && scopeEl.contains(navLink)) {
+          var navItem = navLink.closest(".pc-nav-item");
+          var hasSub = navItem && navItem.querySelector(".pc-submenu-panel");
+          if (hasSub) {
+            e.preventDefault();
+            var willOpen = !navItem.classList.contains("open");
+            closeAllMenus(navItem);
+            navItem.classList.toggle("open", willOpen);
+            var hostNav = navItem.closest("[data-id], [data-pc-id]");
+            if (hostNav) hostNav.classList.toggle("pc-menu-elevated", willOpen);
+            return;
+          }
+        }
+
+        // Dropdown menu click/toggle
+        var ddBtn = e.target.closest(".pc-dropdown-trigger");
+        if (ddBtn && scopeEl.contains(ddBtn)) {
+          e.preventDefault();
+          var ddWrap = ddBtn.closest(".pc-dropdown-wrap");
+          if (ddWrap) {
+            var nextOpen = !ddWrap.classList.contains("open");
+            closeAllMenus(ddWrap);
+            ddWrap.classList.toggle("open", nextOpen);
+            var hostDd = ddWrap.closest("[data-id], [data-pc-id]");
+            if (hostDd) hostDd.classList.toggle("pc-menu-elevated", nextOpen);
+          }
+          return;
+        }
+
+        // Tabs panel switching
+        var tabBtn = e.target.closest(".pc-tab-btn");
+        if (tabBtn && scopeEl.contains(tabBtn)) {
+          var tabsWrap = tabBtn.closest(".pc-tabs-wrap");
+          var idx = tabBtn.dataset.tabIdx;
+          if (tabsWrap) {
+            var accent = tabsWrap.dataset.accent || "#2563eb";
+            tabsWrap.querySelectorAll(".pc-tab-btn").forEach(function (b) {
+              var isAct = b.dataset.tabIdx === idx;
+              b.classList.toggle("active", isAct);
+              b.style.borderBottomColor = isAct ? accent : "transparent";
+              b.style.color = isAct ? accent : "";
+            });
+            tabsWrap.querySelectorAll(".pc-tab-panel").forEach(function (p) {
+              p.classList.toggle("active", p.dataset.tabPanel === idx);
+            });
+          }
+          return;
+        }
+
+        // Accordion expand/collapse
+        var accBtn = e.target.closest(".pc-acc-trigger");
+        if (accBtn && scopeEl.contains(accBtn)) {
+          var accItem = accBtn.closest(".pc-acc-item");
+          if (accItem) {
+            accItem.classList.toggle("open");
+          }
+          return;
+        }
+
+        if (!e.target.closest(".pc-nav-item, .pc-dropdown-wrap")) {
+          closeAllMenus(null);
+        }
+      }
+
+      scopeEl.addEventListener("click", onScopeClick);
+      cleanups.push(function () {
+        scopeEl.removeEventListener("click", onScopeClick);
+      });
+
+      return function cleanup() {
+        cleanups.forEach(function (fn) { try { fn(); } catch (err) {} });
+      };
+    }
+
+    return attachInteractiveWidgets;
+  }
+
+  var attachInteractiveWidgets = createInteractiveWidgetRunner();
+
+  function getInteractiveWidgetRuntimeScript() {
+    return "(" + createInteractiveWidgetRunner.toString() + ")()";
+  }
+
   global.PageCraftLayoutAnim = {
     ANIMATION_PRESETS: ANIMATION_PRESETS,
     EASING_PRESETS: EASING_PRESETS,
     HOVER_PRESETS: HOVER_PRESETS,
     getAnimationsCss: getAnimationsCss,
+    getInteractiveWidgetCss: getInteractiveWidgetCss,
     formatAnimationStyle: formatAnimationStyle,
     reflowElementsToWidth: reflowElementsToWidth,
-    getResponsiveRuntimeScript: getResponsiveRuntimeScript
+    getResponsiveRuntimeScript: getResponsiveRuntimeScript,
+    attachInteractiveWidgets: attachInteractiveWidgets,
+    getInteractiveWidgetRuntimeScript: getInteractiveWidgetRuntimeScript
   };
 })(window);

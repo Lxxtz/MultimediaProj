@@ -6,8 +6,15 @@ import streamlit.components.v1 as components
 ROOT_DIR = Path(__file__).resolve().parent
 
 
+def _asset_mtime_key() -> tuple:
+    """Compute a cache key from index/CSS/JS file mtimes so UI changes reload cleanly."""
+    targets = [ROOT_DIR / "index.html", ROOT_DIR / "styles" / "editor.css"]
+    targets.extend(sorted((ROOT_DIR / "js").glob("*.js")))
+    return tuple((p.name, p.stat().st_mtime_ns if p.is_file() else 0) for p in targets)
+
+
 @st.cache_data(show_spinner=False)
-def build_bundled_html() -> str:
+def build_bundled_html(_cache_key: tuple) -> str:
     """Inline styles/editor.css and js/*.js into index.html for Streamlit srcdoc rendering."""
     html = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
 
@@ -78,7 +85,7 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    components.html(build_bundled_html(), height=900, scrolling=False)
+    components.html(build_bundled_html(_asset_mtime_key()), height=900, scrolling=False)
 
 
 if __name__ == "__main__":

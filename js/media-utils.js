@@ -307,6 +307,9 @@
     if (filters.saturate != null && filters.saturate !== 100) {
       parts.push("saturate(" + filters.saturate + "%)");
     }
+    if (filters.hueRotate != null && filters.hueRotate !== 0) {
+      parts.push("hue-rotate(" + filters.hueRotate + "deg)");
+    }
     if (filters.blur != null && filters.blur > 0) {
       parts.push("blur(" + filters.blur + "px)");
     }
@@ -319,15 +322,58 @@
     return parts.length ? parts.join(" ") : "none";
   }
 
+  var SHADOW_PRESETS = [
+    { value: "none", label: "None", css: "none" },
+    { value: "soft", label: "Soft", css: "0 4px 14px rgba(15, 23, 42, 0.12)" },
+    { value: "medium", label: "Medium", css: "0 14px 34px rgba(15, 23, 42, 0.22)" },
+    { value: "deep", label: "Deep", css: "0 24px 54px rgba(15, 23, 42, 0.34)" },
+    { value: "glow", label: "Accent Glow", css: "0 0 0 3px rgba(99, 102, 241, 0.35), 0 14px 32px rgba(79, 70, 229, 0.28)" }
+  ];
+
+  function formatBoxShadow(el) {
+    if (!el || !el.shadow || el.shadow === "none") return "none";
+    if (el.shadow === true) return SHADOW_PRESETS[2].css;
+    for (var i = 0; i < SHADOW_PRESETS.length; i++) {
+      if (SHADOW_PRESETS[i].value === el.shadow) return SHADOW_PRESETS[i].css;
+    }
+    return SHADOW_PRESETS[2].css;
+  }
+
+  var IMAGE_FILTER_PRESETS = [
+    { label: "Original", filters: { brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0, grayscale: 0, sepia: 0 } },
+    { label: "Vivid", filters: { brightness: 106, contrast: 116, saturate: 145, hueRotate: 0, blur: 0, grayscale: 0, sepia: 0 } },
+    { label: "Noir", filters: { brightness: 102, contrast: 132, saturate: 0, hueRotate: 0, blur: 0, grayscale: 100, sepia: 0 } },
+    { label: "Vintage", filters: { brightness: 104, contrast: 96, saturate: 88, hueRotate: 0, blur: 0, grayscale: 0, sepia: 55 } },
+    { label: "Cool Film", filters: { brightness: 98, contrast: 112, saturate: 110, hueRotate: 195, blur: 0, grayscale: 0, sepia: 0 } },
+    { label: "Matte", filters: { brightness: 108, contrast: 84, saturate: 85, hueRotate: 0, blur: 0, grayscale: 0, sepia: 10 } }
+  ];
+
+  var CURATED_FONTS = [
+    { label: "Modern Sans (System)", value: "system-ui, -apple-system, sans-serif" },
+    { label: "Clean UI (Segoe / Inter)", value: '"Segoe UI", Inter, Roboto, sans-serif' },
+    { label: "Editorial Serif (Georgia)", value: "Georgia, serif" },
+    { label: "Display Serif (Palatino)", value: '"Palatino Linotype", "Book Antiqua", serif' },
+    { label: "Humanist (Verdana)", value: "Verdana, Geneva, sans-serif" },
+    { label: "Rounded Sans (Trebuchet)", value: '"Trebuchet MS", sans-serif' },
+    { label: "Bold Impact (Display)", value: 'Impact, "Arial Black", sans-serif' },
+    { label: "Technical Mono (Cascadia)", value: '"Cascadia Code", Consolas, monospace' },
+    { label: "Classic Times", value: '"Times New Roman", serif' },
+    { label: "Editorial Brush (Cursive)", value: '"Comic Sans MS", cursive, sans-serif' }
+  ];
+
   global.PageCraftMedia = {
     escapeHtml: escapeHtml,
     escapeAttr: escapeAttr,
     PRESET_IMAGES: PRESET_IMAGES,
+    CURATED_FONTS: CURATED_FONTS,
+    SHADOW_PRESETS: SHADOW_PRESETS,
+    IMAGE_FILTER_PRESETS: IMAGE_FILTER_PRESETS,
     createVideoPosterSvg: createVideoPosterSvg,
     createDemoAudioDataUrl: createDemoAudioDataUrl,
     generateDemoVideoDataUrl: generateDemoVideoDataUrl,
     readFileAsDataUrl: readFileAsDataUrl,
     normalizeEmbedUrl: normalizeEmbedUrl,
-    formatCssFilter: formatCssFilter
+    formatCssFilter: formatCssFilter,
+    formatBoxShadow: formatBoxShadow
   };
 })(window);
